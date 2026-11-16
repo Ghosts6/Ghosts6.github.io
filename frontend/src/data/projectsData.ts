@@ -46,8 +46,8 @@ export const projectsData = [
   {
     title: 'KerniX',
     description: `KerniX is a 32-bit x86 educational operating system kernel built from scratch using C and NASM Assembly. It implements memory management, multitasking, CPU scheduling, interrupts, synchronization, and user-mode processes. Runs on QEMU.`,
-    media: 'static/img/kernix.jpg',
-    // poster: 'static/img/kernix.jpg'
+    media: 'static/video/Kernix.webm',
+    poster: 'static/img/kernix.jpg',
     link: 'https://github.com/Ghosts6/KerniX',
   },
   {
