@@ -155,5 +155,185 @@ export const triviaQuestions: TriviaQuestion[] = [
     question: "Which array method in JavaScript is used to create a new array with all elements that pass a test?",
     options: ["filter()", "map()", "reduce()", "forEach()"],
     correctAnswer: "filter()",
+  },
+  // --- Networking ---
+  {
+    question: "Which transport protocol does not guarantee delivery or ordering?",
+    options: ["TCP", "UDP", "SCTP", "QUIC"],
+    correctAnswer: "UDP",
+  },
+  {
+    question: "How many packets are exchanged in a TCP three-way handshake?",
+    options: ["2", "3", "4", "6"],
+    correctAnswer: "3",
+  },
+  {
+    question: "What is the default port for SSH?",
+    options: ["21", "22", "23", "25"],
+    correctAnswer: "22",
+  },
+  {
+    question: "Which protocol translates domain names into IP addresses?",
+    options: ["DHCP", "ARP", "DNS", "NAT"],
+    correctAnswer: "DNS",
+  },
+  {
+    question: "At which OSI layer does a router primarily operate?",
+    options: ["Layer 2 (Data Link)", "Layer 3 (Network)", "Layer 4 (Transport)", "Layer 7 (Application)"],
+    correctAnswer: "Layer 3 (Network)",
+  },
+  {
+    question: "How many usable host addresses are in a /24 IPv4 subnet?",
+    options: ["254", "255", "256", "128"],
+    correctAnswer: "254",
+  },
+  {
+    question: "Which protocol maps an IPv4 address to a MAC address on a local network?",
+    options: ["DNS", "ARP", "ICMP", "BGP"],
+    correctAnswer: "ARP",
+  },
+  {
+    question: "What does the `ping` command use under the hood?",
+    options: ["ICMP echo requests", "TCP SYN packets", "UDP datagrams on port 53", "HTTP HEAD requests"],
+    correctAnswer: "ICMP echo requests",
+  },
+  {
+    question: "In TCP congestion control, what does 'slow start' do?",
+    options: ["Grows the congestion window exponentially until a threshold", "Waits a fixed time before sending data", "Sends one packet per round trip forever", "Disables retransmissions"],
+    correctAnswer: "Grows the congestion window exponentially until a threshold",
+  },
+  // --- Linux & OS ---
+  {
+    question: "Which Linux command shows running processes in real time?",
+    options: ["ls", "top", "cat", "df"],
+    correctAnswer: "top",
+  },
+  {
+    question: "What does `chmod 755 file` give the owner?",
+    options: ["Read, write and execute", "Read and execute only", "Read only", "Write only"],
+    correctAnswer: "Read, write and execute",
+  },
+  {
+    question: "What is the PID of the init process (e.g. systemd) on Linux?",
+    options: ["0", "1", "100", "It changes every boot"],
+    correctAnswer: "1",
+  },
+  {
+    question: "In an operating system, what is a page fault?",
+    options: ["Accessing a page that is not currently mapped in physical memory", "A crash in the file system", "A corrupted disk sector", "A CPU overheating warning"],
+    correctAnswer: "Accessing a page that is not currently mapped in physical memory",
+  },
+  {
+    question: "What is a deadlock?",
+    options: ["Processes waiting on each other forever for resources", "A process using 100% CPU", "A locked user account", "A failed disk write"],
+    correctAnswer: "Processes waiting on each other forever for resources",
+  },
+  {
+    question: "Which scheduling algorithm gives each process a fixed time slice in turn?",
+    options: ["First-Come First-Served", "Round Robin", "Shortest Job First", "Priority Inversion"],
+    correctAnswer: "Round Robin",
+  },
+  {
+    question: "What does the `grep` command do?",
+    options: ["Searches text for lines matching a pattern", "Compresses files", "Lists open ports", "Changes file ownership"],
+    correctAnswer: "Searches text for lines matching a pattern",
+  },
+  // --- C / C++ ---
+  {
+    question: "In C, which function releases memory allocated with `malloc`?",
+    options: ["delete", "free", "release", "dispose"],
+    correctAnswer: "free",
+  },
+  {
+    question: "What does RAII stand for in C++?",
+    options: ["Resource Acquisition Is Initialization", "Runtime Allocation Is Immediate", "Reference And Instance Isolation", "Recursive Algorithm Iteration Interface"],
+    correctAnswer: "Resource Acquisition Is Initialization",
+  },
+  {
+    question: "Which C++ smart pointer has exactly one owner and cannot be copied?",
+    options: ["std::shared_ptr", "std::weak_ptr", "std::unique_ptr", "std::auto_ptr"],
+    correctAnswer: "std::unique_ptr",
+  },
+  {
+    question: "What is the size of a pointer on a typical 64-bit system?",
+    options: ["4 bytes", "8 bytes", "16 bytes", "It depends on the type it points to"],
+    correctAnswer: "8 bytes",
+  },
+  {
+    question: "What does the `volatile` keyword tell a C compiler?",
+    options: ["The value may change outside the program's control, so don't optimize reads away", "The variable is constant", "The variable is stored on the heap", "The variable is thread-safe"],
+    correctAnswer: "The value may change outside the program's control, so don't optimize reads away",
+  },
+  // --- Backend & databases ---
+  {
+    question: "Which HTTP method is idempotent and used to fully replace a resource?",
+    options: ["POST", "PUT", "PATCH", "CONNECT"],
+    correctAnswer: "PUT",
+  },
+  {
+    question: "Which HTTP status code means 'Too Many Requests'?",
+    options: ["403", "418", "429", "503"],
+    correctAnswer: "429",
+  },
+  {
+    question: "What does the 'A' in ACID stand for?",
+    options: ["Atomicity", "Availability", "Accuracy", "Authorization"],
+    correctAnswer: "Atomicity",
+  },
+  {
+    question: "What problem does a database index mainly solve?",
+    options: ["Slow lookups on large tables", "Running out of disk space", "Duplicate rows", "Network latency"],
+    correctAnswer: "Slow lookups on large tables",
+  },
+  {
+    question: "In an ORM like Django's, what is the 'N+1 query problem'?",
+    options: ["One query for a list, then one extra query per item", "A query that returns N+1 rows", "Running N migrations plus one", "A deadlock between N+1 transactions"],
+    correctAnswer: "One query for a list, then one extra query per item",
+  },
+  {
+    question: "In Django, what does `select_related` help with?",
+    options: ["Fetching foreign-key objects in the same SQL query with a JOIN", "Selecting random rows", "Caching templates", "Validating forms"],
+    correctAnswer: "Fetching foreign-key objects in the same SQL query with a JOIN",
+  },
+  {
+    question: "What is Redis most commonly used for in a web backend?",
+    options: ["In-memory caching and queues", "Rendering HTML templates", "Compiling Python code", "Serving static files"],
+    correctAnswer: "In-memory caching and queues",
+  },
+  {
+    question: "What is Celery used for in Python projects?",
+    options: ["Running background and scheduled tasks", "Styling web pages", "Type checking", "Database migrations"],
+    correctAnswer: "Running background and scheduled tasks",
+  },
+  {
+    question: "Which Python framework is built on Starlette and Pydantic?",
+    options: ["Django", "Flask", "FastAPI", "Pyramid"],
+    correctAnswer: "FastAPI",
+  },
+  // --- DevOps & security ---
+  {
+    question: "What is the difference between a Docker image and a container?",
+    options: ["An image is a template; a container is a running instance of it", "They are the same thing", "A container is a template; an image is running", "Images only run on Linux"],
+    correctAnswer: "An image is a template; a container is a running instance of it",
+  },
+  {
+    question: "In Kubernetes, what is the smallest deployable unit?",
+    options: ["Node", "Pod", "Service", "Namespace"],
+    correctAnswer: "Pod",
+  },
+  {
+    question: "What does CI/CD stand for?",
+    options: ["Continuous Integration / Continuous Delivery", "Code Inspection / Code Deployment", "Central Infrastructure / Cloud Delivery", "Compile Instantly / Commit Daily"],
+    correctAnswer: "Continuous Integration / Continuous Delivery",
+  },
+  {
+    question: "What is the best defense against SQL injection?",
+    options: ["Parameterized queries", "Hiding error messages", "Using HTTPS", "Shorter table names"],
+    correctAnswer: "Parameterized queries",
+  },
+  {
+    question: "What does RAG stand for in AI applications?",
+    options: ["Retrieval-Augmented Generation", "Random Access Graph", "Recursive Agent Grouping", "Rapid API Gateway"],
+    correctAnswer: "Retrieval-Augmented Generation",
   }
 ];

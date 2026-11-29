@@ -26,12 +26,40 @@ module.exports = {
           "0%, 100%": { transform: "translateY(0%)" },
           "50%": { transform: "translateY(-10%)" },
         },
+        'quiz-pop': {
+          '0%': { opacity: '0', transform: 'scale(0.3) rotate(-15deg)' },
+          '60%': { opacity: '1', transform: 'scale(1.25) rotate(6deg)' },
+          '100%': { opacity: '1', transform: 'scale(1) rotate(0deg)' },
+        },
+        'quiz-pop-sm': {
+          '0%': { transform: 'scale(1)' },
+          '40%': { transform: 'scale(1.04)' },
+          '100%': { transform: 'scale(1)' },
+        },
+        'quiz-shake': {
+          '0%, 100%': { transform: 'translateX(0)' },
+          '20%, 60%': { transform: 'translateX(-6px)' },
+          '40%, 80%': { transform: 'translateX(6px)' },
+        },
+        'quiz-rise': {
+          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'quiz-glow': {
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(34, 197, 94, 0)' },
+          '50%': { boxShadow: '0 0 32px 6px rgba(34, 197, 94, 0.45)' },
+        },
       },
       animation: {
         movingColor: 'movingColor 10s infinite',
         gradient: 'gradient 3s ease infinite',
         'bounce-up': 'bounce-up 1.5s infinite',
         'text-slide': 'text-slide 2s ease-in-out infinite',
+        'quiz-pop': 'quiz-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both',
+        'quiz-pop-sm': 'quiz-pop-sm 0.35s ease-out',
+        'quiz-shake': 'quiz-shake 0.4s ease-in-out',
+        'quiz-rise': 'quiz-rise 0.5s ease-out both',
+        'quiz-glow': 'quiz-glow 2s ease-in-out 1.2s 3',
       },
       backgroundImage: {
         gradientColor: 'linear-gradient(45deg, #a6e3ff, #85d3c8, #c7b3ff)',
