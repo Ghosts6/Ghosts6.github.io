@@ -146,7 +146,27 @@
   animation: waveFadeIn 1.2s ease forwards;
 }
 
+/* Gold shimmer for a winning quiz title */
+.quiz-shimmer {
+  background: linear-gradient(90deg, #f59e0b 0%, #fde047 25%, #f59e0b 50%, #fde047 75%, #f59e0b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: quizShimmer 2.5s linear infinite;
+}
+
+@keyframes quizShimmer {
+  to {
+    background-position: -200% center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [class*='animate-quiz'] {
+    animation-delay: 0s !important;
+  }
+
   *,
   *::before,
   *::after {

@@ -1,20 +1,103 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { triviaQuestions, TriviaQuestion } from '../../data/triviaData';
 
-// Function to shuffle an array
-const shuffleArray = (array: any[]) => {
-  return [...array].sort(() => Math.random() - 0.5);
+const QUESTIONS_PER_GAME = 5;
+
+// Fisher-Yates shuffle (sort(() => Math.random() - 0.5) is biased).
+const shuffle = <T,>(array: readonly T[]): T[] => {
+  const out = [...array];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 };
 
-// Function to get result message based on score
-const getResultMessage = (score: number, total: number): string => {
-  const percentage = total > 0 ? (score / total) * 100 : 0;
-  if (percentage === 100) return "Incredible! You're a trivia legend!";
-  if (percentage >= 76) return "Great score! You're a true trivia master!";
-  if (percentage >= 51) return "Nice job! You're getting the hang of it.";
-  if (percentage >= 26) return "Good try! Every attempt is a step forward.";
-  return "Every expert was once a beginner. Keep going!";
+const buildGame = (): TriviaQuestion[] =>
+  shuffle(triviaQuestions)
+    .slice(0, QUESTIONS_PER_GAME)
+    .map((q) => ({ ...q, options: shuffle(q.options) }));
+
+interface ResultTier {
+  emoji: string;
+  title: string;
+  message: string;
+  stars: number;
+}
+
+const getResultTier = (score: number, total: number): ResultTier => {
+  const pct = total > 0 ? (score / total) * 100 : 0;
+  if (pct === 100) return { emoji: '🏆', title: 'Flawless!', message: "Perfect score. You're a trivia legend!", stars: 3 };
+  if (pct >= 76) return { emoji: '🥇', title: 'Great job!', message: "You're a true trivia master.", stars: 3 };
+  if (pct >= 51) return { emoji: '👏', title: 'Nice work!', message: "You're getting the hang of it.", stars: 2 };
+  if (pct >= 26) return { emoji: '💪', title: 'Good try!', message: 'Every attempt is a step forward.', stars: 1 };
+  return { emoji: '🌱', title: 'Keep going!', message: 'Every expert was once a beginner.', stars: 0 };
+};
+
+/** Counts from 0 up to `target` over `duration` ms. */
+const useCountUp = (target: number, duration = 900, delay = 300) => {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(target);
+      return undefined;
+    }
+    let frame = 0;
+    let start = 0;
+    const timer = window.setTimeout(() => {
+      const step = (now: number) => {
+        if (!start) start = now;
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        setValue(Math.round(eased * target));
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }, delay);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [target, duration, delay]);
+  return value;
+};
+
+const ScoreRing: React.FC<{ score: number; total: number; win: boolean }> = ({ score, total, win }) => {
+  const radius = 54;
+  const circumference = 2 * Math.PI * radius;
+  const pct = total > 0 ? score / total : 0;
+  const [drawn, setDrawn] = useState(0);
+  const shown = useCountUp(score);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setDrawn(pct), 300);
+    return () => clearTimeout(id);
+  }, [pct]);
+
+  return (
+    <div className={`relative h-36 w-36 ${win ? 'animate-quiz-glow rounded-full' : ''}`}>
+      <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90" aria-hidden="true">
+        <circle cx="64" cy="64" r={radius} fill="none" strokeWidth="10" className="stroke-gray-300 dark:stroke-gray-600" />
+        <circle
+          cx="64"
+          cy="64"
+          r={radius}
+          fill="none"
+          strokeWidth="10"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - drawn)}
+          className={`transition-[stroke-dashoffset] duration-1000 ease-out ${
+            pct >= 0.76 ? 'stroke-green-500' : pct >= 0.51 ? 'stroke-accent dark:stroke-dark-accent' : 'stroke-orange-400'
+          }`}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="font-display text-4xl font-bold tabular-nums">{shown}</span>
+        <span className="text-sm text-text/60 dark:text-dark-text/60">of {total}</span>
+      </div>
+    </div>
+  );
 };
 
 interface TriviaQuizProps {
@@ -24,55 +107,47 @@ interface TriviaQuizProps {
 
 const TriviaQuiz: React.FC<TriviaQuizProps> = ({ onGameEnd, onRestart }) => {
   const [questions, setQuestions] = useState<TriviaQuestion[]>([]);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [score, setScore] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState<boolean[]>([]);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
-  const [isAnswered, setIsAnswered] = useState(false);
   const [showResult, setShowResult] = useState(false);
 
-  const loadQuestions = () => {
-    const shuffled = shuffleArray(triviaQuestions);
-    setQuestions(shuffled.slice(0, 5));
-  };
+  const score = answers.filter(Boolean).length;
+  const isAnswered = selectedAnswer !== null;
 
   useEffect(() => {
-    loadQuestions();
+    setQuestions(buildGame());
   }, []);
 
   useEffect(() => {
-    if (showResult) {
-      onGameEnd(score, questions.length);
-    }
-  }, [showResult, score, questions.length, onGameEnd]);
+    if (showResult) onGameEnd(score, questions.length);
+    // Only fire once, when the result screen appears.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showResult]);
 
   const handleAnswerSelect = (answer: string) => {
     if (isAnswered) return;
     setSelectedAnswer(answer);
-    setIsAnswered(true);
-    if (answer === questions[currentQuestionIndex].correctAnswer) {
-      setScore(score + 1);
-    }
+    setAnswers((prev) => [...prev, answer === questions[currentIndex].correctAnswer]);
   };
 
   const handleNextQuestion = () => {
-    if (currentQuestionIndex < questions.length - 1) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    if (currentIndex < questions.length - 1) {
+      setCurrentIndex((i) => i + 1);
       setSelectedAnswer(null);
-      setIsAnswered(false);
     } else {
       setShowResult(true);
     }
   };
 
-  const handleRestartGame = () => {
-    loadQuestions();
-    setCurrentQuestionIndex(0);
-    setScore(0);
+  const handleRestartGame = useCallback(() => {
+    setQuestions(buildGame());
+    setCurrentIndex(0);
+    setAnswers([]);
     setSelectedAnswer(null);
-    setIsAnswered(false);
     setShowResult(false);
     onRestart();
-  };
+  }, [onRestart]);
 
   if (questions.length === 0) {
     return (
@@ -83,69 +158,140 @@ const TriviaQuiz: React.FC<TriviaQuizProps> = ({ onGameEnd, onRestart }) => {
     );
   }
 
-  const renderContent = () => {
-    if (showResult) {
-      const resultMessage = getResultMessage(score, questions.length);
-      return (
-        <div className="flex flex-col items-center justify-center h-full">
-          <h2 className="text-2xl font-bold mb-4 animate-pulse">{resultMessage}</h2>
-          <p className="text-lg mb-4">Your score: {score} / {questions.length}</p>
-          <button
-            onClick={handleRestartGame}
-            className="bg-accent hover:bg-accent-hover text-white font-bold py-2 px-4 rounded"
-          >
-            Play Again
-          </button>
-        </div>
-      );
-    }
-
-    const currentQuestion = questions[currentQuestionIndex];
+  const renderResult = () => {
+    const tier = getResultTier(score, questions.length);
+    const win = tier.stars === 3;
     return (
-      <div className="flex flex-col justify-center h-full">
-        <h2 className="text-xl sm:text-2xl font-bold mb-4">Question {currentQuestionIndex + 1}/{questions.length}</h2>
-        <p className="text-base sm:text-lg mb-4">{currentQuestion.question}</p>
+      <div className="flex flex-col items-center justify-center gap-4 py-2" aria-live="polite">
+        <div className="text-5xl animate-quiz-pop" style={{ animationDelay: '100ms' }} aria-hidden="true">
+          {tier.emoji}
+        </div>
+
+        <ScoreRing score={score} total={questions.length} win={win} />
+
+        <div className="flex gap-2" aria-label={`${tier.stars} out of 3 stars`} role="img">
+          {[0, 1, 2].map((i) => (
+            <svg
+              key={i}
+              viewBox="0 0 24 24"
+              className={`h-8 w-8 opacity-0 animate-quiz-pop ${
+                i < tier.stars ? 'fill-yellow-400 drop-shadow' : 'fill-gray-300 dark:fill-gray-600'
+              }`}
+              style={{ animationDelay: `${900 + i * 220}ms` }}
+              aria-hidden="true"
+            >
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          ))}
+        </div>
+
+        <div className="opacity-0 animate-quiz-rise" style={{ animationDelay: '1500ms' }}>
+          <h3 className={`font-display text-2xl font-bold ${win ? 'quiz-shimmer' : ''}`}>{tier.title}</h3>
+          <p className="mt-1 text-lg">{tier.message}</p>
+        </div>
+
+        <ol className="flex gap-2 opacity-0 animate-quiz-rise" style={{ animationDelay: '1700ms' }} aria-label="Answer breakdown">
+          {answers.map((correct, i) => (
+            <li
+              key={i}
+              title={`Question ${i + 1}: ${correct ? 'correct' : 'wrong'}`}
+              className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white ${
+                correct ? 'bg-green-500' : 'bg-red-500'
+              }`}
+            >
+              {correct ? '✓' : '✗'}
+              <span className="sr-only">{`Question ${i + 1} ${correct ? 'correct' : 'wrong'}`}</span>
+            </li>
+          ))}
+        </ol>
+
+        <button
+          type="button"
+          onClick={handleRestartGame}
+          className="mt-2 opacity-0 animate-quiz-rise bg-accent hover:bg-accent-hover text-white font-bold py-2 px-6 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
+          style={{ animationDelay: '1900ms' }}
+        >
+          Play Again
+        </button>
+      </div>
+    );
+  };
+
+  const renderQuestion = () => {
+    const current = questions[currentIndex];
+    const progress = ((currentIndex + (isAnswered ? 1 : 0)) / questions.length) * 100;
+    return (
+      <div className="flex flex-col justify-center h-full text-left">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <h3 className="text-xl sm:text-2xl font-bold">
+            Question {currentIndex + 1}/{questions.length}
+          </h3>
+          <span className="text-sm font-medium text-text/70 dark:text-dark-text/70">Score: {score}</span>
+        </div>
+        <div
+          className="mb-5 h-2 w-full overflow-hidden rounded-full bg-gray-300 dark:bg-gray-600"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
+          aria-label="Quiz progress"
+        >
+          <div className="h-full rounded-full bg-accent dark:bg-dark-accent transition-[width] duration-500" style={{ width: `${progress}%` }} />
+        </div>
+
+        <p className="text-base sm:text-lg mb-4">{current.question}</p>
         <div className="grid grid-cols-1 gap-3">
-          {currentQuestion.options.map((option, index) => {
+          {current.options.map((option) => {
             const isSelected = selectedAnswer === option;
-            const isCorrect = currentQuestion.correctAnswer === option;
-            const buttonClass = isAnswered
+            const isCorrect = current.correctAnswer === option;
+            const stateClass = isAnswered
               ? isCorrect
-                ? 'bg-green-500'
+                ? 'bg-green-500 text-white animate-quiz-pop-sm'
                 : isSelected
-                ? 'bg-red-500'
-                : 'bg-gray-500 dark:bg-gray-700'
+                ? 'bg-red-500 text-white animate-quiz-shake'
+                : 'bg-gray-300 text-text/60 dark:bg-gray-700 dark:text-dark-text/50'
               : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600';
 
             return (
               <button
-                key={index}
+                type="button"
+                key={option}
                 onClick={() => handleAnswerSelect(option)}
                 disabled={isAnswered}
-                className={`w-full text-left p-3 rounded-lg transition-colors duration-300 ${buttonClass}`}
+                className={`flex w-full items-center justify-between gap-3 text-left p-3 rounded-lg transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${stateClass}`}
               >
-                {option}
+                <span>{option}</span>
+                {isAnswered && (isCorrect || isSelected) && (
+                  <span aria-hidden="true" className="font-bold">{isCorrect ? '✓' : '✗'}</span>
+                )}
               </button>
             );
           })}
         </div>
-        {isAnswered && (
-          <div className="mt-4 text-center">
+
+        <div className="mt-4 min-h-[2.5rem] text-center" aria-live="polite">
+          {isAnswered && (
+            <>
+              <p className="sr-only">
+                {selectedAnswer === current.correctAnswer ? 'Correct!' : `Wrong. The answer is ${current.correctAnswer}.`}
+              </p>
               <button
-              onClick={handleNextQuestion}
-              className="bg-accent hover:bg-accent-hover text-white font-bold py-2 px-4 rounded"
+                type="button"
+                onClick={handleNextQuestion}
+                className="bg-accent hover:bg-accent-hover text-white font-bold py-2 px-6 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
               >
-              {currentQuestionIndex < questions.length - 1 ? 'Next Question' : 'Show Results'}
+                {currentIndex < questions.length - 1 ? 'Next Question' : 'Show Results'}
               </button>
-          </div>
-        )}
+            </>
+          )}
+        </div>
       </div>
     );
   };
 
   return (
     <div className="relative bg-primary dark:bg-dark-primary text-text dark:text-dark-text p-6 rounded-lg shadow-lg w-full max-w-2xl mx-auto min-h-[350px]">
-      {renderContent()}
+      {showResult ? renderResult() : renderQuestion()}
     </div>
   );
 };

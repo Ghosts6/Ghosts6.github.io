@@ -15,7 +15,7 @@ export const projectsData = [
   },
   {
     title: 'Web Content Scraper',
-    description: `A browser extension that extracts structured content from any webpage and exports it in multiple formats including **JSON, XML, Markdown, and plaintext**.`,
+    description: `A browser extension that extracts structured content from any webpage and exports it in multiple formats including JSON, XML, Markdown, and plain text.`,
     media: 'static/video/WebScraper.webm',
     poster: 'static/img/WebScraper.png',
     link: 'https://github.com/Ghosts6/Web-Content-Scraper-Extension',
@@ -134,12 +134,10 @@ export const projectsData = [
     media: 'static/img/Blogging.png',
     link: 'https://github.com/Ghosts6/Blogging-System',
   },
-/*  
   {
     title: 'Coming soon!',
     description: `Under construction.`,
     media: 'static/img/coming_soon.jpg',
     link: '#',
   },
-*/
 ];

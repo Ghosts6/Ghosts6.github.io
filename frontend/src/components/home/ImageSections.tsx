@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import MemeGenerator from './MemeGenerator';
 
 type SectionImage = {
   src: string;
@@ -68,17 +69,6 @@ const imageSections: ImageSection[] = [
       },
     ],
   },
-  {
-    title: 'Random Dev Meme',
-    images: [
-      {
-        src: `static/img/meme/meme${Math.floor(Math.random() * 10) + 1}.jpg`,
-        alt: 'Random Dev Meme',
-        errorSrc: 'static/img/500.jpg',
-        localOnly: true,
-      },
-    ],
-  },
 ];
 
 const WidgetImage: React.FC<{ image: SectionImage }> = ({ image }) => {
@@ -132,6 +122,7 @@ const ImageSections: React.FC = () => {
           </div>
         </div>
       ))}
+      <MemeGenerator />
     </div>
   );
 };
