@@ -2,7 +2,7 @@ import React from 'react';
 
 const EducationSection: React.FC = () => {
   return (
-    <div className="p-8 bg-secondary dark:bg-dark-secondary rounded-lg shadow-xl border border-gray-200 dark:border-gray-700">
+    <div className="p-6 sm:p-8">
       <h3 className="text-2xl font-bold mb-4 text-accent dark:text-dark-accent border-b border-accent dark:border-dark-accent pb-2">🎓 Education</h3>
       <ul className="list-disc list-inside text-lg leading-relaxed text-text dark:text-dark-text">
         <li className="mb-2">

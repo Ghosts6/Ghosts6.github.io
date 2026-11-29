@@ -44,8 +44,8 @@ const HeroContentSwitcher: React.FC = () => {
       case 'education': return <EducationSection />;
       case 'experience': return <WorkExperienceSection />;
       case 'skills': return (
-        <div className="p-8 bg-secondary dark:bg-dark-secondary rounded-lg shadow-xl border border-gray-200 dark:border-gray-700">
-          <h3 className="text-2xl font-bold mb-4 text-accent dark:text-dark-accent border-b border-accent dark:border-dark-accent pb-2">
+        <div className="p-6 sm:p-8">
+          <h3 className="font-display text-2xl font-bold mb-6 text-accent dark:text-dark-accent border-b border-accent dark:border-dark-accent pb-2">
             🛠️ Skills & Technologies
           </h3>
           <TechStack />
@@ -58,7 +58,7 @@ const HeroContentSwitcher: React.FC = () => {
   const getButtonClasses = (section: SectionKey) => (
     `flex-1 min-h-[44px] px-4 py-3 text-lg font-semibold transition-colors duration-300 relative z-10
     ${activeSection === section
-      ? 'text-accent dark:text-dark-accent'
+      ? 'text-accent dark:text-dark-accent bg-accent/10 dark:bg-dark-accent/10 md:bg-transparent md:dark:bg-transparent'
       : 'text-text dark:text-dark-text hover:text-accent dark:hover:text-dark-accent hover:bg-gray-100 dark:hover:bg-gray-800'}`
   );
 
@@ -103,18 +103,18 @@ const HeroContentSwitcher: React.FC = () => {
       </div>
 
       <div className="max-w-5xl mx-auto bg-secondary dark:bg-dark-secondary rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
-        <div className="relative flex justify-center rounded-t-lg overflow-hidden border-b border-gray-300 dark:border-gray-600 hero-tab-container">
+        <div role="tablist" aria-label="About me" className="relative flex justify-center rounded-t-lg overflow-hidden border-b border-gray-300 dark:border-gray-600 hero-tab-container">
           <div
             className="absolute bottom-0 h-1 bg-accent dark:bg-dark-accent transition-all duration-300 ease-in-out hidden md:block"
             style={indicatorStyle}
           ></div>
 
-          <button ref={aboutBtnRef} onClick={() => setActiveSection('about')} className={`${getButtonClasses('about')} hero-tab-button`}>About</button>
-          <button ref={educationBtnRef} onClick={() => setActiveSection('education')} className={`${getButtonClasses('education')} hero-tab-button`}>Education</button>
-          <button ref={experienceBtnRef} onClick={() => setActiveSection('experience')} className={`${getButtonClasses('experience')} hero-tab-button`}>Experience</button>
-          <button ref={skillsBtnRef} onClick={() => setActiveSection('skills')} className={`${getButtonClasses('skills')} hero-tab-button`}>Skills</button>
+          <button ref={aboutBtnRef} type="button" role="tab" aria-selected={activeSection === 'about'} onClick={() => setActiveSection('about')} className={`${getButtonClasses('about')} hero-tab-button`}>About</button>
+          <button ref={educationBtnRef} type="button" role="tab" aria-selected={activeSection === 'education'} onClick={() => setActiveSection('education')} className={`${getButtonClasses('education')} hero-tab-button`}>Education</button>
+          <button ref={experienceBtnRef} type="button" role="tab" aria-selected={activeSection === 'experience'} onClick={() => setActiveSection('experience')} className={`${getButtonClasses('experience')} hero-tab-button`}>Experience</button>
+          <button ref={skillsBtnRef} type="button" role="tab" aria-selected={activeSection === 'skills'} onClick={() => setActiveSection('skills')} className={`${getButtonClasses('skills')} hero-tab-button`}>Skills</button>
         </div>
-        <div className="p-6">
+        <div role="tabpanel">
           {renderSectionContent(activeSection)}
         </div>
       </div>

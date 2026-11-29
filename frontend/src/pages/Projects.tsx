@@ -10,7 +10,7 @@ const Projects: React.FC = () => {
           <span className="block animate-text-slide motion-reduce:animate-none">My Projects</span>
         </h1>
 
-        <div className="flex flex-wrap justify-center gap-8 mt-16">
+        <div className="grid gap-8 mt-16 mx-auto max-w-6xl sm:grid-cols-2 lg:grid-cols-3">
           {projectsData.map((project) => (
             <ProjectCard key={project.title} {...project} />
           ))}

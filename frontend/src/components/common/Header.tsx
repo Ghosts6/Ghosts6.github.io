@@ -53,6 +53,15 @@ const Header: React.FC = () => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -86,8 +95,8 @@ const Header: React.FC = () => {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-y-0 right-0 z-50 w-64 max-w-[85vw] bg-primary dark:bg-dark-primary shadow-lg md:hidden transition-transform duration-300 ease-in-out ${
-          isMenuOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"
+        className={`fixed inset-y-0 right-0 z-50 w-64 max-w-[85vw] bg-primary dark:bg-dark-primary shadow-lg md:hidden transition-[transform,visibility] duration-300 ease-in-out ${
+          isMenuOpen ? "visible translate-x-0 pointer-events-auto" : "invisible translate-x-full pointer-events-none"
         }`}
         style={{ height: "100dvh" }}
         aria-hidden={!isMenuOpen}

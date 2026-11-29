@@ -1,4 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+
+const canAutoplay = () =>
+  typeof window !== 'undefined' &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 interface ProjectCardProps {
   title: string;
@@ -23,11 +27,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   const isVideo = media.endsWith('.webm');
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
+  // Lazy-mount the <video> once the card is near the viewport.
   useEffect(() => {
     if (!isVideo) return;
-
     const node = cardRef.current;
     if (!node) return;
 
@@ -40,10 +46,37 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       },
       { rootMargin: '200px' }
     );
-
     observer.observe(node);
     return () => observer.disconnect();
   }, [isVideo]);
+
+  const play = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || !canAutoplay()) return;
+    video.play().then(() => setIsPlaying(true)).catch(() => undefined);
+  }, []);
+
+  const pause = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.pause();
+    setIsPlaying(false);
+  }, []);
+
+  // Touch devices have no hover: play while the card is mostly on screen.
+  useEffect(() => {
+    if (!isVideo || !shouldLoadVideo) return;
+    if (!window.matchMedia('(hover: none)').matches) return;
+    const node = cardRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => (entry.intersectionRatio >= 0.6 ? play() : pause()),
+      { threshold: [0, 0.6] }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isVideo, shouldLoadVideo, play, pause]);
 
   const getActiveLink = () => {
     if (!chromeLink && !firefoxLink) return link;
@@ -61,7 +94,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <div
       ref={cardRef}
-      className="group bg-secondary dark:bg-dark-secondary rounded-lg shadow-md overflow-hidden transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:-translate-y-1 flex flex-col w-96"
+      className="group bg-secondary dark:bg-dark-secondary rounded-lg shadow-md overflow-hidden transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:-translate-y-1 flex flex-col w-full"
+      onMouseEnter={isVideo ? play : undefined}
+      onMouseLeave={isVideo ? pause : undefined}
+      onFocus={isVideo ? play : undefined}
+      onBlur={isVideo ? pause : undefined}
     >
       <a
         href={activeLink}
@@ -74,17 +111,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           {isVideo ? (
             shouldLoadVideo ? (
               <video
-                controls
+                ref={videoRef}
                 loop
                 muted
                 playsInline
                 poster={poster}
-                className="w-full h-48 object-cover"
                 preload="none"
-                onClick={(e) => e.preventDefault()}
+                aria-hidden="true"
+                tabIndex={-1}
+                className="pointer-events-none w-full h-48 object-cover"
               >
                 <source src={media} type="video/webm" />
-                Your browser does not support the video tag.
               </video>
             ) : poster ? (
               <img
@@ -100,6 +137,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             )
           ) : (
             <img src={media} alt="" loading="lazy" className="w-full h-48 object-cover" />
+          )}
+
+          {isVideo && (
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm transition-opacity duration-300 ${
+                isPlaying ? 'opacity-0' : 'opacity-100'
+              }`}
+            >
+              <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current"><path d="M8 5v14l11-7z" /></svg>
+              Preview
+            </span>
           )}
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
