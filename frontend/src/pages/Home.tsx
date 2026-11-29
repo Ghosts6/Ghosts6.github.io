@@ -3,7 +3,7 @@ import HeroContentSwitcher from '../components/sections/HeroContentSwitcher';
 import useSectionReveal from '../hooks/useSectionReveal';
 
 const Socials = lazy(() => import('../components/home/Socials'));
-const ImageSections = lazy(() => import('../components/home/ImageSections'));
+const GitHubWidgets = lazy(() => import('../components/home/GitHubWidgets'));
 const LeetCode = lazy(() => import('../components/home/LeetCode'));
 const MiniGameSection = lazy(() => import('../components/home/MiniGameSection'));
 const ProjectsSection = lazy(() => import('../components/home/ProjectsSection'));
@@ -39,7 +39,7 @@ const HomeSection: React.FC<HomeSectionProps> = ({
 const Home: React.FC = () => {
   const [heroRef, heroState] = useSectionReveal({ immediate: true });
   const [socialsRef, socialsState] = useSectionReveal();
-  const [imageSectionsRef, imageSectionsState] = useSectionReveal({ loadRootMargin: '480px 0px' });
+  const [githubWidgetsRef, githubWidgetsState] = useSectionReveal({ loadRootMargin: '480px 0px' });
   const [leetCodeRef, leetCodeState] = useSectionReveal();
   const [miniGameRef, miniGameState] = useSectionReveal();
   const [projectsSectionRef, projectsSectionState] = useSectionReveal();
@@ -54,8 +54,8 @@ const Home: React.FC = () => {
         <Socials />
       </HomeSection>
 
-      <HomeSection sectionRef={imageSectionsRef} shouldMount={imageSectionsState.shouldMount} isVisible={imageSectionsState.isVisible} reserveHeightClass="min-h-[320px]">
-        <ImageSections />
+      <HomeSection sectionRef={githubWidgetsRef} shouldMount={githubWidgetsState.shouldMount} isVisible={githubWidgetsState.isVisible} reserveHeightClass="min-h-[320px]">
+        <GitHubWidgets />
       </HomeSection>
 
       <HomeSection sectionRef={leetCodeRef} shouldMount={leetCodeState.shouldMount} isVisible={leetCodeState.isVisible} reserveHeightClass="min-h-[220px]">

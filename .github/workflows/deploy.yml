@@ -6,11 +6,18 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Rebuild daily so GitHub stats stay fresh without a push.
+  schedule:
+    - cron: '17 6 * * *'
 
 permissions:
   contents: write
   pages: write
   id-token: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -22,12 +29,28 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18' 
+          node-version: '18'
 
-      - name: Install and Build
+      - name: Install dependencies
         run: |
           cd frontend
           npm install
+
+      # Writes frontend/public/data/github-stats.json. If the API call fails,
+      # the committed snapshot is kept so the build never breaks.
+      # Optional: add a STATS_TOKEN secret (PAT with read:user) to also count
+      # private contributions; otherwise the workflow token sees public data.
+      - name: Fetch GitHub stats
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd frontend
+          node scripts/fetch-github-stats.mjs
+
+      - name: Build
+        run: |
+          cd frontend
           npm run build
 
       - name: Deploy to GitHub Pages
