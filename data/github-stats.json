@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T14:51:31.935Z",
+  "generatedAt": "2026-11-30T19:06:49.826Z",
   "user": {
     "login": "Ghosts6",
     "name": "Kiarash Bashokian",
@@ -11,13 +11,13 @@
     "stars": 24,
     "forks": 4,
     "publicRepos": 28,
-    "commits": 1730,
+    "commits": 1731,
     "pullRequests": 33,
     "issues": 1,
     "reviews": 0,
-    "contributions": 1797,
+    "contributions": 1798,
     "contributedTo": 8,
-    "lastYearContributions": 453,
+    "lastYearContributions": 454,
     "languageCount": 17
   },
   "streak": {
@@ -36,27 +36,27 @@
     {
       "name": "Python",
       "color": "#3572A5",
-      "percent": 28.7
+      "percent": 28.4
     },
     {
       "name": "Java",
       "color": "#b07219",
-      "percent": 15.1
+      "percent": 15
     },
     {
       "name": "C++",
       "color": "#f34b7d",
-      "percent": 14
+      "percent": 13.9
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "percent": 12.1
+      "percent": 12.5
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "percent": 8.8
+      "percent": 9
     },
     {
       "name": "CSS",
@@ -66,7 +66,7 @@
     {
       "name": "Other",
       "color": "#8b949e",
-      "percent": 14
+      "percent": 13.9
     }
   ],
   "pinned": [
@@ -164,9 +164,8 @@
     }
   ],
   "calendar": {
-    "start": "2025-11-24",
+    "start": "2025-11-25",
     "counts": [
-      0,
       0,
       0,
       3,
@@ -536,7 +535,8 @@
       0,
       0,
       3,
-      2
+      3,
+      0
     ]
   }
 }
