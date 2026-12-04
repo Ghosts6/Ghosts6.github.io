@@ -21,13 +21,13 @@ export const projectsData = [
     link: 'https://github.com/Ghosts6/Web-Content-Scraper-Extension',
   },
   {
-    "title": 'TubeForge',
-    "description": 'A browser extension that improves youtube.com with distraction controls (Shorts, feed filters, Focus Mode), playback helpers (speed memory, theater, loop A-B), Lazy Mode for Shorts, screenshots, stats overlay, per-video notes, and optional Return Dislikes.',
-    "media": 'static/video/TubeForge.webm',
-    "poster": 'static/img/TubeForge.jpg',
-    "link": 'https://chromewebstore.google.com/detail/fnjcmfmhfakopibpafnalgbmafcjggnj?utm_source=item-share-cb',
-    "chromeLink": 'https://chromewebstore.google.com/detail/fnjcmfmhfakopibpafnalgbmafcjggnj?utm_source=item-share-cb',
-    "firefoxLink": 'https://addons.mozilla.org/en-CA/firefox/addon/tubeforge/'
+    title: 'TubeForge',
+    description: 'A browser extension that improves youtube.com with distraction controls (Shorts, feed filters, Focus Mode), playback helpers (speed memory, theater, loop A-B), Lazy Mode for Shorts, screenshots, stats overlay, per-video notes, and optional Return Dislikes.',
+    media: 'static/video/TubeForge.webm',
+    poster: 'static/img/TubeForge.jpg',
+    link: 'https://chromewebstore.google.com/detail/fnjcmfmhfakopibpafnalgbmafcjggnj?utm_source=item-share-cb',
+    chromeLink: 'https://chromewebstore.google.com/detail/fnjcmfmhfakopibpafnalgbmafcjggnj?utm_source=item-share-cb',
+    firefoxLink: 'https://addons.mozilla.org/en-CA/firefox/addon/tubeforge/'
   },
   {
     title: 'RiseUp',
@@ -35,6 +35,13 @@ export const projectsData = [
     media: 'static/img/riseup.png',
     // poster: '',
     link: 'https://github.com/Ghosts6/RiseUp',
+  },
+  {
+    title: 'Blogging System',
+    description: `A Django and FastAPI-based platform for creating and managing articles with secure user authentication, a powerful API, and advanced filtering options.`,
+    media: 'static/video/blogging_system.webm',
+    poster: 'static/img/blogging_system.png',
+    link: 'https://github.com/Ghosts6/Blogging-System',
   },
   {
     title: 'System Metrics',
@@ -127,12 +134,6 @@ export const projectsData = [
     description: `This repo includes bash files to setup and manage services like V2ray and OpenVPN. It provides two setup methods and scripts for service management.`,
     media: 'static/img/openvpn.png',
     link: 'https://github.com/Ghosts6/v2ray_openvpn_setup',
-  },
-  {
-    title: 'Blogging System',
-    description: `A Django and FastAPI-based platform for creating and managing articles with secure user authentication, a powerful API, and advanced filtering options.`,
-    media: 'static/img/Blogging.png',
-    link: 'https://github.com/Ghosts6/Blogging-System',
   },
   {
     title: 'Coming soon!',
