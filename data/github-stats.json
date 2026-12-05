@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T19:33:04.798Z",
+  "generatedAt": "2026-12-05T15:35:12.814Z",
   "user": {
     "login": "Ghosts6",
     "name": "Kiarash Bashokian",
@@ -11,20 +11,20 @@
     "stars": 24,
     "forks": 4,
     "publicRepos": 28,
-    "commits": 1739,
+    "commits": 1744,
     "pullRequests": 34,
     "issues": 1,
     "reviews": 0,
-    "contributions": 1807,
+    "contributions": 1812,
     "contributedTo": 8,
-    "lastYearContributions": 456,
+    "lastYearContributions": 459,
     "languageCount": 17
   },
   "streak": {
     "current": {
-      "length": 3,
+      "length": 4,
       "start": "2026-12-02",
-      "end": "2026-12-04"
+      "end": "2026-12-05"
     },
     "longest": {
       "length": 47,
@@ -41,32 +41,32 @@
     {
       "name": "Java",
       "color": "#b07219",
-      "percent": 15
-    },
-    {
-      "name": "C++",
-      "color": "#f34b7d",
-      "percent": 13.9
+      "percent": 14.4
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "percent": 12.5
+      "percent": 13.9
+    },
+    {
+      "name": "C++",
+      "color": "#f34b7d",
+      "percent": 13.4
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "percent": 9
+      "percent": 8.6
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "percent": 7.3
+      "percent": 7.7
     },
     {
       "name": "Other",
       "color": "#8b949e",
-      "percent": 13.8
+      "percent": 13.5
     }
   ],
   "pinned": [
@@ -164,9 +164,8 @@
     }
   ],
   "calendar": {
-    "start": "2025-11-29",
+    "start": "2025-11-30",
     "counts": [
-      2,
       0,
       0,
       0,
@@ -536,7 +535,8 @@
       0,
       1,
       3,
-      4
+      8,
+      1
     ]
   }
 }
