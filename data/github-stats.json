@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T23:25:07.661Z",
+  "generatedAt": "2026-12-12T22:06:11.112Z",
   "user": {
     "login": "Ghosts6",
     "name": "Kiarash Bashokian",
@@ -11,11 +11,11 @@
     "stars": 24,
     "forks": 4,
     "publicRepos": 28,
-    "commits": 1771,
+    "commits": 1772,
     "pullRequests": 35,
     "issues": 1,
     "reviews": 0,
-    "contributions": 1840,
+    "contributions": 1841,
     "contributedTo": 8,
     "lastYearContributions": 474,
     "languageCount": 17
@@ -56,7 +56,7 @@
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "percent": 8.3
+      "percent": 8.2
     },
     {
       "name": "CSS",
@@ -66,7 +66,7 @@
     {
       "name": "Other",
       "color": "#8b949e",
-      "percent": 12.7
+      "percent": 12.8
     }
   ],
   "pinned": [
@@ -164,9 +164,8 @@
     }
   ],
   "calendar": {
-    "start": "2025-12-06",
+    "start": "2025-12-07",
     "counts": [
-      1,
       3,
       3,
       1,
@@ -536,7 +535,8 @@
       6,
       6,
       4,
-      1
+      2,
+      0
     ]
   }
 }
