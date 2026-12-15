@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T21:28:44.294Z",
+  "generatedAt": "2026-12-15T01:33:39.470Z",
   "user": {
     "login": "Ghosts6",
     "name": "Kiarash Bashokian",
@@ -11,20 +11,20 @@
     "stars": 24,
     "forks": 4,
     "publicRepos": 28,
-    "commits": 1773,
-    "pullRequests": 35,
-    "issues": 1,
-    "reviews": 0,
-    "contributions": 1842,
-    "contributedTo": 8,
-    "lastYearContributions": 472,
+    "commits": 1835,
+    "pullRequests": 47,
+    "issues": 15,
+    "reviews": 21,
+    "contributions": 1951,
+    "contributedTo": 9,
+    "lastYearContributions": 577,
     "languageCount": 17
   },
   "streak": {
     "current": {
-      "length": 15,
-      "start": "2026-11-28",
-      "end": "2026-12-12"
+      "length": 0,
+      "start": null,
+      "end": null
     },
     "longest": {
       "length": 47,
@@ -109,6 +109,15 @@
   ],
   "topContributed": [
     {
+      "nameWithOwner": "Parsa-Meshkini/Landed",
+      "url": "https://github.com/Parsa-Meshkini/Landed",
+      "description": "Money and credit starter app for newcomers to Canada: settlement checklist, multilingual lessons, credit builder and landlord credit reports.",
+      "stars": 0,
+      "language": "TypeScript",
+      "languageColor": "#3178c6",
+      "contributions": 73
+    },
+    {
       "nameWithOwner": "YorkUITInnovation/CriaEmbed",
       "url": "https://github.com/YorkUITInnovation/CriaEmbed",
       "description": null,
@@ -152,22 +161,11 @@
       "language": "Python",
       "languageColor": "#3572A5",
       "contributions": 24
-    },
-    {
-      "nameWithOwner": "YorkUITInnovation/SemanticDocumentParser",
-      "url": "https://github.com/YorkUITInnovation/SemanticDocumentParser",
-      "description": "Semantic document parser",
-      "stars": 0,
-      "language": "Python",
-      "languageColor": "#3572A5",
-      "contributions": 11
     }
   ],
   "calendar": {
-    "start": "2025-12-08",
+    "start": "2025-12-10",
     "counts": [
-      3,
-      1,
       0,
       2,
       1,
@@ -527,15 +525,17 @@
       3,
       2,
       4,
-      8,
-      3,
-      2,
-      1,
-      6,
+      45,
+      13,
+      43,
+      11,
+      7,
       6,
       4,
       2,
-      1,
+      5,
+      6,
+      0,
       0
     ]
   }
