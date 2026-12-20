@@ -32,8 +32,8 @@ export const projectsData = [
   {
     title: 'RiseUp',
     description: `Sleep through alarms or keep forgetting tasks? RiseUp is a smart alarm and reminder system that won't let you off easy. To stop an alarm you solve a challenge or snap a photo of a chosen object, which AI vision checks. If you still don't get up, an AI agent escalates to SMS, calls, Alexa and finally an emergency contact. Type reminders in plain English, let AI rank what matters most, and chat with an assistant that sets alarms for you. It learns your habits over time and suggests better settings. Built in Java with Spring Boot, with a JavaFX desktop GUI and a full command-line client.`,
-    media: 'static/img/riseup.png',
-    // poster: '',
+    media: 'static/video/RiseUp.webm',
+    poster: 'static/img/riseup.png',
     link: 'https://github.com/Ghosts6/RiseUp',
   },
   {
