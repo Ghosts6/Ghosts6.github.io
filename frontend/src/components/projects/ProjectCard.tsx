@@ -1,8 +1,13 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
-const canAutoplay = () =>
-  typeof window !== 'undefined' &&
-  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import PacketDemo from './PacketDemo';
+
+const tagColor = (tag: string) => {
+  if (['Django', 'Spring Boot', 'FastAPI', 'Bash', 'UDP', 'PostgreSQL'].includes(tag)) return 'bg-emerald-500';
+  if (['Java', 'JavaScript', 'JSON', 'Firefox', 'Linux', 'Python'].includes(tag)) return 'bg-amber-500';
+  if (['H.264', 'JavaFX', 'Celery', 'REST', 'XML', 'NASM'].includes(tag)) return 'bg-violet-500';
+  return 'bg-blue-500';
+};
 
 interface ProjectCardProps {
   title: string;
@@ -26,57 +31,50 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   tech,
 }) => {
   const isVideo = media.endsWith('.webm');
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const image = (poster || media).replace('static/img/', 'static/previews/').replace(/\.(png|jpg)$/, '.webp');
+  const clip = media.replace('static/video/', 'static/previews/');
+  const previewRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
-  // Lazy-mount the <video> once the card is near the viewport.
+  const playPreview = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.play().catch(() => {
+      // A quick pointer exit can interrupt play before the first frame.
+      if (video.error) setFailed(true);
+    });
+  };
+
   useEffect(() => {
-    if (!isVideo) return;
-    const node = cardRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoadVideo(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '200px' }
-    );
-    observer.observe(node);
+    const preview = previewRef.current;
+    if (!preview || !isVideo) return;
+    if (!window.IntersectionObserver) {
+      setReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    observer.observe(preview);
     return () => observer.disconnect();
   }, [isVideo]);
 
-  const play = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || !canAutoplay()) return;
-    video.play().then(() => setIsPlaying(true)).catch(() => undefined);
-  }, []);
-
-  const pause = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.pause();
-    setIsPlaying(false);
-  }, []);
-
-  // Touch devices have no hover: play while the card is mostly on screen.
   useEffect(() => {
-    if (!isVideo || !shouldLoadVideo) return;
-    if (!window.matchMedia('(hover: none)').matches) return;
-    const node = cardRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => (entry.intersectionRatio >= 0.6 ? play() : pause()),
-      { threshold: [0, 0.6] }
-    );
-    observer.observe(node);
+    const video = videoRef.current;
+    if (!video || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+    });
+    observer.observe(video);
     return () => observer.disconnect();
-  }, [isVideo, shouldLoadVideo, play, pause]);
+  }, [ready, failed]);
 
   const getActiveLink = () => {
     if (!chromeLink && !firefoxLink) return link;
@@ -92,101 +90,100 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const isExternal = activeLink.startsWith('http') || activeLink.startsWith('mailto:');
 
   return (
-    <div
-      ref={cardRef}
-      className="group bg-secondary dark:bg-dark-secondary rounded-lg shadow-md overflow-hidden transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:-translate-y-1 flex flex-col w-full"
-      onMouseEnter={isVideo ? play : undefined}
-      onMouseLeave={isVideo ? pause : undefined}
-      onFocus={isVideo ? play : undefined}
-      onBlur={isVideo ? pause : undefined}
+    <article
+      className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-secondary shadow-md dark:bg-dark-secondary"
+      onPointerEnter={(event) => {
+        if (event.currentTarget.querySelector('dialog[open]')) return;
+        if (event.pointerType === 'mouse' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          playPreview();
+        }
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') videoRef.current?.pause();
+      }}
     >
-      <a
-        href={activeLink}
-        target={isExternal ? '_blank' : undefined}
-        rel={isExternal ? 'noopener noreferrer' : undefined}
-        className="flex flex-col flex-grow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
-        aria-label={`Open project ${title}`}
-      >
-        <div className="relative w-full h-48 bg-primary dark:bg-dark-primary">
-          {isVideo ? (
-            shouldLoadVideo ? (
-              <video
-                ref={videoRef}
-                loop
-                muted
-                playsInline
-                poster={poster}
-                preload="none"
-                aria-hidden="true"
-                tabIndex={-1}
-                className="pointer-events-none w-full h-48 object-cover"
-              >
-                <source src={media} type="video/webm" />
-              </video>
-            ) : poster ? (
-              <img
-                src={poster}
-                alt=""
-                loading="lazy"
-                className="w-full h-48 object-cover"
-              />
-            ) : (
-              <div className="w-full h-48 flex items-center justify-center text-base text-text/60 dark:text-dark-text/60">
-                Loading preview…
-              </div>
-            )
-          ) : (
-            <img src={media} alt="" loading="lazy" className="w-full h-48 object-cover" />
-          )}
-
-          {isVideo && (
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm transition-opacity duration-300 ${
-                isPlaying ? 'opacity-0' : 'opacity-100'
-              }`}
-            >
-              <svg viewBox="0 0 24 24" className="h-3 w-3 fill-current"><path d="M8 5v14l11-7z" /></svg>
-              Preview
-            </span>
-          )}
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <div className="flex flex-wrap gap-2">
-              {(tech || []).slice(0, 4).map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs font-medium px-2 py-1 rounded bg-white/15 text-white"
-                >
-                  {tag}
-                </span>
-              ))}
-              <span className="text-xs font-medium px-2 py-1 rounded bg-accent text-white">
-                {chromeLink || firefoxLink ? 'Open extension' : 'View project'}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="p-6 flex-grow flex flex-col">
-          <h3 className="font-display text-2xl font-bold text-accent dark:text-dark-accent group-hover:underline">
-            {title}
-          </h3>
-          <p
-            className="mt-2 text-base text-text dark:text-dark-text flex-grow max-w-prose"
-            style={{
-              display: '-webkit-box',
-              WebkitLineClamp: 3,
-              WebkitBoxOrient: 'vertical',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {description}
+      <div ref={previewRef} className="relative h-48 bg-primary dark:bg-dark-primary">
+        {!imageFailed ? (
+          <img src={image} alt="" loading="lazy" onError={() => setImageFailed(true)}
+            className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <p className="grid h-full place-items-center text-sm font-semibold">
+            {isVideo && !failed ? 'Play video preview' : 'Image unavailable'}
           </p>
-        </div>
-      </a>
-    </div>
+        )}
+        {isVideo && ready && !failed && (
+          <>
+            <video
+              ref={videoRef}
+              loop
+              muted
+              playsInline
+              preload="none"
+              src={clip}
+              aria-hidden="true"
+              className="relative h-full w-full object-cover"
+              onPause={() => setPlaying(false)}
+              onPlay={(event) => {
+                const current = event.currentTarget;
+                if (current.paused) return;
+                setPlaying(true);
+                document.querySelectorAll<HTMLVideoElement>('video[data-project-preview]').forEach((video) => {
+                  if (video !== current) video.pause();
+                });
+              }}
+              data-project-preview
+              onError={() => setFailed(true)}
+            />
+            <button
+              type="button"
+              aria-label={`${playing ? 'Pause' : 'Play'} ${title} preview`}
+              onClick={() => videoRef.current?.paused ? playPreview() : videoRef.current?.pause()}
+              className="group absolute inset-0 flex items-start justify-end p-3 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+            >
+              <span className={`rounded-full bg-black/75 px-3 py-1 text-xs font-semibold text-white transition-opacity ${
+                playing ? '[@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100' : ''
+              }`}>
+                {playing ? 'Ⅱ Pause' : '▶ Preview'}
+              </span>
+            </button>
+          </>
+        )}
+        {failed && (
+          <p role="status" className="absolute inset-x-0 bottom-0 bg-black/80 p-2 text-center text-sm text-white">
+            Video unavailable
+          </p>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <h2 className="break-words font-display text-2xl font-bold text-accent dark:text-dark-accent">
+          {title}
+        </h2>
+        <p className="mt-2 line-clamp-3 text-base">{description}</p>
+        <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-1.5">
+          {tech?.map(tag => (
+            <li key={tag} className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-white dark:bg-dark-primary px-2.5 py-1 text-xs font-semibold tracking-wide">
+              <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${tagColor(tag)}`} />
+              {tag}
+            </li>
+          ))}
+        </ul>
+        {activeLink !== '#' && (
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-1 pt-3">
+            <a
+              href={activeLink}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              className="inline-flex min-h-[44px] items-center rounded font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-dark-accent"
+            >
+              {chromeLink || firefoxLink ? 'Open extension' : 'View project'}
+              <span className="sr-only"> {title}</span>
+              <span aria-hidden="true" className="ml-2">↗</span>
+            </a>
+            {title === 'SocketCast' && <PacketDemo onOpen={() => videoRef.current?.pause()} />}
+          </div>
+        )}
+      </div>
+    </article>
   );
 };
 

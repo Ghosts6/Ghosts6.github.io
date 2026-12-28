@@ -69,33 +69,44 @@ type State =
 
 const STATS_URL = `${process.env.PUBLIC_URL || ''}/data/github-stats.json`;
 
-// One request shared by every component on the page.
-let pending: Promise<GitHubStats> | null = null;
-const loadStats = () => {
-  pending ??= fetch(STATS_URL).then((res) => {
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json() as Promise<GitHubStats>;
-  });
-  pending.catch(() => {
-    pending = null; // allow a retry on the next mount
-  });
-  return pending;
-};
-
-const useGitHubStats = (): State => {
+const useGitHubStats = () => {
   const [state, setState] = useState<State>({ status: 'loading', data: null });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    let alive = true;
-    loadStats()
-      .then((data) => alive && setState({ status: 'ready', data }))
-      .catch(() => alive && setState({ status: 'error', data: null }));
-    return () => {
-      alive = false;
-    };
-  }, []);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    let mounted = true;
 
-  return state;
+    async function load() {
+      try {
+        const response = await fetch(STATS_URL, { signal: controller.signal });
+        if (!response.ok) throw new Error('GitHub stats unavailable');
+        const data: GitHubStats = await response.json();
+        if (!data?.user || !data.totals || !data.streak?.current || !data.streak.longest ||
+            !Array.isArray(data.calendar?.counts) || !Array.isArray(data.languages) ||
+            !Array.isArray(data.topContributed)) throw new Error('Incomplete GitHub stats');
+        if (mounted) setState({ status: 'ready', data });
+      } catch {
+        if (mounted) setState({ status: 'error', data: null });
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+    load();
+    return () => {
+      mounted = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [attempt]);
+
+  function retry() {
+    setState({ status: 'loading', data: null });
+    setAttempt(value => value + 1);
+  }
+
+  return { ...state, retry };
 };
 
 export default useGitHubStats;

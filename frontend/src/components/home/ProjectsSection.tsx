@@ -9,12 +9,12 @@ const ProjectsSection: React.FC = () => {
           Projects
         </h2>
         <p className="text-lg leading-relaxed max-w-prose mx-auto">
-          Want to see more about my work? Browse featured projects or open my resume.
+          Want to see more about my work? Browse featured projects or open my résumé.
         </p>
-        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4 w-full max-w-md mx-auto">
+        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4 w-full max-w-2xl mx-auto">
           <Link
             to="/projects"
-            className="flex-1 min-h-[44px] inline-flex items-center justify-center bg-accent text-white font-bold py-2 px-4 rounded-full hover:bg-accent-hover dark:bg-dark-accent dark:hover:bg-dark-accent-hover transition-colors"
+            className="min-h-[44px] inline-flex items-center justify-center bg-accent text-white font-bold py-2 px-4 rounded-full hover:bg-accent-hover dark:bg-dark-accent dark:text-gray-900 dark:hover:bg-dark-accent-hover transition-colors"
           >
             Projects
           </Link>
@@ -22,16 +22,16 @@ const ProjectsSection: React.FC = () => {
             href={`${process.env.PUBLIC_URL}/data/cv.pdf`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 min-h-[44px] inline-flex items-center justify-center bg-accent text-white font-bold py-2 px-4 rounded-full hover:bg-accent-hover dark:bg-dark-accent dark:hover:bg-dark-accent-hover transition-colors"
+            className="min-h-[44px] inline-flex items-center justify-center bg-accent text-white font-bold py-2 px-4 rounded-full hover:bg-accent-hover dark:bg-dark-accent dark:text-gray-900 dark:hover:bg-dark-accent-hover transition-colors"
           >
-            View Resume
+            View résumé
           </a>
           <a
             href={`${process.env.PUBLIC_URL}/data/cv.pdf`}
             download="Kiarash_Bashokian_Resume.pdf"
-            className="flex-1 min-h-[44px] inline-flex items-center justify-center border-2 border-accent text-accent dark:border-dark-accent dark:text-dark-accent font-bold py-2 px-4 rounded-full hover:bg-accent hover:text-white dark:hover:bg-dark-accent dark:hover:text-white transition-colors"
+            className="min-h-[44px] inline-flex items-center justify-center border-2 border-accent text-accent dark:border-dark-accent dark:text-dark-accent font-bold py-2 px-4 rounded-full hover:bg-accent hover:text-white dark:hover:bg-dark-accent dark:hover:text-gray-900 transition-colors"
           >
-            Download
+            Download résumé (PDF)
           </a>
         </div>
       </div>

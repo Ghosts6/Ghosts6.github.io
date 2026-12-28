@@ -1,6 +1,9 @@
-import { useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 
-function useDarkMode(): [boolean, () => void] {
+type Theme = [boolean, () => void];
+export const ThemeContext = createContext<Theme | null>(null);
+
+export function useThemeState(): Theme {
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     const savedMode = localStorage.getItem('darkMode');
     return savedMode ? JSON.parse(savedMode) : false;
@@ -22,4 +25,8 @@ function useDarkMode(): [boolean, () => void] {
   return [isDarkMode, toggleDarkMode];
 }
 
-export default useDarkMode;
+export default function useDarkMode(): Theme {
+  const theme = useContext(ThemeContext);
+  if (!theme) throw new Error('useDarkMode requires a ThemeContext provider');
+  return theme;
+}

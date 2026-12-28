@@ -21,10 +21,10 @@ const LeetCode: React.FC = () => {
           <li>Provide a resource for others to learn and understand different problem-solving approaches.</li>
         </ul>
         <div className="flex justify-center gap-4 mt-8">
-          <a href="https://leetcode.com/Ghosts6/" target="_blank" rel="noopener noreferrer" className="bg-accent text-white font-bold py-2 px-4 rounded-full hover:bg-accent-hover dark:bg-dark-accent dark:hover:bg-dark-accent-hover transition-colors">
+          <a href="https://leetcode.com/Ghosts6/" target="_blank" rel="noopener noreferrer" className="bg-accent text-white font-bold py-2 px-4 rounded-full hover:bg-accent-hover dark:bg-dark-accent dark:text-gray-900 dark:hover:bg-dark-accent-hover transition-colors">
             LeetCode Profile
           </a>
-          <a href="https://github.com/Ghosts6/LeetCode_exercise" target="_blank" rel="noopener noreferrer" className="bg-accent text-white font-bold py-2 px-4 rounded-full hover:bg-accent-hover dark:bg-dark-accent dark:hover:bg-dark-accent-hover transition-colors">
+          <a href="https://github.com/Ghosts6/LeetCode_exercise" target="_blank" rel="noopener noreferrer" className="bg-accent text-white font-bold py-2 px-4 rounded-full hover:bg-accent-hover dark:bg-dark-accent dark:text-gray-900 dark:hover:bg-dark-accent-hover transition-colors">
             LeetCode Repo
           </a>
         </div>

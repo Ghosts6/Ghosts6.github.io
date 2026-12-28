@@ -1,7 +1,10 @@
-import React, { Suspense, lazy } from 'react';
+import React, { lazy } from 'react';
+import ContentBoundary from '../components/common/ContentBoundary';
 import HeroContentSwitcher from '../components/sections/HeroContentSwitcher';
 import useSectionReveal from '../hooks/useSectionReveal';
 
+const DevQuoteSection = lazy(() => import('../components/home/github/DevQuoteSection'));
+const MemeGenerator = lazy(() => import('../components/home/MemeGenerator'));
 const Socials = lazy(() => import('../components/home/Socials'));
 const GitHubWidgets = lazy(() => import('../components/home/GitHubWidgets'));
 const LeetCode = lazy(() => import('../components/home/LeetCode'));
@@ -12,6 +15,7 @@ const sectionRevealClass = (visible: boolean) =>
   `section-reveal ${visible ? 'section-reveal-visible' : ''}`;
 
 type HomeSectionProps = {
+  label: string;
   sectionRef: React.RefObject<HTMLDivElement>;
   shouldMount: boolean;
   isVisible: boolean;
@@ -20,6 +24,7 @@ type HomeSectionProps = {
 };
 
 const HomeSection: React.FC<HomeSectionProps> = ({
+  label,
   sectionRef,
   shouldMount,
   isVisible,
@@ -31,7 +36,7 @@ const HomeSection: React.FC<HomeSectionProps> = ({
     className={`py-8 ${sectionRevealClass(isVisible)} ${!shouldMount ? reserveHeightClass : ''}`}
   >
     {shouldMount ? (
-      <Suspense fallback={<div className={reserveHeightClass} aria-hidden="true" />}>{children}</Suspense>
+      <ContentBoundary label={label} height={reserveHeightClass}>{children}</ContentBoundary>
     ) : null}
   </div>
 );
@@ -41,6 +46,7 @@ const Home: React.FC = () => {
   const [socialsRef, socialsState] = useSectionReveal();
   const [githubWidgetsRef, githubWidgetsState] = useSectionReveal({ loadRootMargin: '480px 0px' });
   const [leetCodeRef, leetCodeState] = useSectionReveal();
+  const [extrasRef, extrasState] = useSectionReveal();
   const [miniGameRef, miniGameState] = useSectionReveal();
   const [projectsSectionRef, projectsSectionState] = useSectionReveal();
 
@@ -50,23 +56,30 @@ const Home: React.FC = () => {
         <HeroContentSwitcher />
       </div>
 
-      <HomeSection sectionRef={socialsRef} shouldMount={socialsState.shouldMount} isVisible={socialsState.isVisible} reserveHeightClass="min-h-[260px]">
-        <Socials />
-      </HomeSection>
-
-      <HomeSection sectionRef={githubWidgetsRef} shouldMount={githubWidgetsState.shouldMount} isVisible={githubWidgetsState.isVisible} reserveHeightClass="min-h-[320px]">
+      <HomeSection label="GitHub activity" sectionRef={githubWidgetsRef} shouldMount={githubWidgetsState.shouldMount} isVisible={githubWidgetsState.isVisible} reserveHeightClass="min-h-[320px]">
         <GitHubWidgets />
       </HomeSection>
 
-      <HomeSection sectionRef={leetCodeRef} shouldMount={leetCodeState.shouldMount} isVisible={leetCodeState.isVisible} reserveHeightClass="min-h-[220px]">
+      <HomeSection label="LeetCode" sectionRef={leetCodeRef} shouldMount={leetCodeState.shouldMount} isVisible={leetCodeState.isVisible} reserveHeightClass="min-h-[220px]">
         <LeetCode />
       </HomeSection>
 
-      <HomeSection sectionRef={miniGameRef} shouldMount={miniGameState.shouldMount} isVisible={miniGameState.isVisible} reserveHeightClass="min-h-[360px]">
+      <HomeSection label="social links" sectionRef={socialsRef} shouldMount={socialsState.shouldMount} isVisible={socialsState.isVisible} reserveHeightClass="min-h-[260px]">
+        <Socials />
+      </HomeSection>
+
+      <HomeSection label="the quote and meme" sectionRef={extrasRef} shouldMount={extrasState.shouldMount} isVisible={extrasState.isVisible} reserveHeightClass="min-h-[600px]">
+        <div className="max-w-5xl mx-auto px-4">
+          <DevQuoteSection />
+          <MemeGenerator />
+        </div>
+      </HomeSection>
+
+      <HomeSection label="the quiz" sectionRef={miniGameRef} shouldMount={miniGameState.shouldMount} isVisible={miniGameState.isVisible} reserveHeightClass="min-h-[360px]">
         <MiniGameSection />
       </HomeSection>
 
-      <HomeSection sectionRef={projectsSectionRef} shouldMount={projectsSectionState.shouldMount} isVisible={projectsSectionState.isVisible} reserveHeightClass="min-h-[220px]">
+      <HomeSection label="projects and résumé" sectionRef={projectsSectionRef} shouldMount={projectsSectionState.shouldMount} isVisible={projectsSectionState.isVisible} reserveHeightClass="min-h-[220px]">
         <ProjectsSection />
       </HomeSection>
     </div>

@@ -18,7 +18,7 @@ const Socials: React.FC = () => {
           {socials.map((social) => (
             <li key={social.name} className="flex items-center p-3 rounded-lg transition-all duration-200 hover:bg-gray-100 dark:hover:bg-gray-700">
               <i className={`${social.icon} mr-3 text-2xl transition-transform duration-200 hover:scale-110`} style={{ color: social.color }}></i>
-              <a href={social.url} target="_blank" rel="noopener noreferrer" className="text-lg text-text dark:text-dark-text hover:underline" style={{ color: social.color }}>
+              <a href={social.url} target="_blank" rel="noopener noreferrer" className="text-lg text-text dark:text-dark-text hover:underline">
                 {social.name}
               </a>
             </li>

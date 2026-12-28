@@ -25,7 +25,7 @@ const DevQuoteSection: React.FC = () => {
       <button
         type="button"
         onClick={() => setIndex((i) => pick(i))}
-        className="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-accent px-5 py-2 font-bold text-accent transition-colors hover:bg-accent hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 dark:border-dark-accent dark:text-dark-accent dark:hover:bg-dark-accent dark:hover:text-white"
+        className="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-accent px-5 py-2 font-bold text-accent transition-colors hover:bg-accent hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 dark:border-dark-accent dark:text-dark-accent dark:hover:bg-dark-accent dark:hover:text-gray-900"
       >
         <span aria-hidden="true">↻</span> New quote
       </button>

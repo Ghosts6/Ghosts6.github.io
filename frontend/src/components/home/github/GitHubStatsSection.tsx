@@ -10,7 +10,7 @@ const StatTile: React.FC<{ label: string; value: number; hint?: string }> = ({ l
     <p className="mt-1 font-display text-3xl font-semibold tabular-nums" title={full(value)}>
       {compact(value)}
     </p>
-    {hint && <p className="mt-1 text-xs text-text/60 dark:text-dark-text/60">{hint}</p>}
+    {hint && <p className="mt-1 text-xs text-text/80 dark:text-dark-text/80">{hint}</p>}
   </div>
 );
 
@@ -46,7 +46,7 @@ const StreakPanel: React.FC<{ stats: GitHubStats }> = ({ stats }) => {
             {item.highlight && <span aria-hidden="true">🔥 </span>}
             {item.value}
           </p>
-          <p className="mt-1 text-xs text-text/60 dark:text-dark-text/60">{item.detail}</p>
+          <p className="mt-1 text-xs text-text/80 dark:text-dark-text/80">{item.detail}</p>
         </div>
       ))}
     </div>
@@ -75,7 +75,7 @@ const LanguageBar: React.FC<{ languages: GitHubStats['languages'] }> = ({ langua
         <li key={l.name} className="inline-flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: l.color }} aria-hidden="true" />
           <span>{l.name}</span>
-          <span className="tabular-nums text-text/60 dark:text-dark-text/60">{l.percent}%</span>
+          <span className="tabular-nums text-text/80 dark:text-dark-text/80">{l.percent}%</span>
         </li>
       ))}
     </ul>
@@ -163,9 +163,9 @@ const ContributionHeatmap: React.FC<{ calendar: GitHubStats['calendar']; total: 
         {full(total)} contributions in the last year
       </h3>
       <div className="relative">
-        <div ref={scrollRef} className="overflow-x-auto pb-2" onMouseLeave={() => setTip(null)}>
+        <div ref={scrollRef} role="region" aria-label="Contribution history" tabIndex={0} className="overflow-x-auto pb-2 focus-visible:outline focus-visible:outline-2" onMouseLeave={() => setTip(null)}>
           <div style={{ width }} className="mx-auto">
-            <div className="relative mb-1 h-4 text-xs text-text/60 dark:text-dark-text/60" aria-hidden="true">
+            <div className="relative mb-1 h-4 text-xs text-text/80 dark:text-dark-text/80" aria-hidden="true">
               {months.map((m) => (
                 <span key={m.col} className="absolute" style={{ left: m.col * (CELL + GAP) }}>
                   {m.label}
@@ -207,7 +207,7 @@ const ContributionHeatmap: React.FC<{ calendar: GitHubStats['calendar']; total: 
           </div>
         )}
       </div>
-      <div className="mt-2 flex items-center justify-end gap-1.5 text-xs text-text/60 dark:text-dark-text/60" aria-hidden="true">
+      <div className="mt-2 flex items-center justify-end gap-1.5 text-xs text-text/80 dark:text-dark-text/80" aria-hidden="true">
         <span>Less</span>
         {LEVEL_CLASSES.map((cls) => (
           <span key={cls} className={`block rounded-sm ${cls}`} style={{ width: CELL, height: CELL }} />

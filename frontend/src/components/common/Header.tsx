@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import DarkModeToggle from "./DarkModeToggle";
@@ -6,6 +6,8 @@ import DarkModeToggle from "./DarkModeToggle";
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -54,12 +56,29 @@ const Header: React.FC = () => {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!isMenuOpen) return undefined;
+    const menu = menuRef.current;
+    if (!isMenuOpen || !menu) return;
+    const trigger = triggerRef.current;
+    const root = document.getElementById("root");
+    root?.setAttribute("inert", "");
+    const controls = menu.querySelectorAll<HTMLElement>("button, a[href]");
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    first.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsMenuOpen(false);
+      if (e.key !== "Tab") return;
+      if (document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      root?.removeAttribute("inert");
+      trigger?.focus({ preventScroll: true });
+    };
   }, [isMenuOpen]);
 
   const toggleMenu = () => {
@@ -75,9 +94,14 @@ const Header: React.FC = () => {
     ].join(" ");
   };
 
-  const mobileMenuItems = [
+  const pages = [
     { label: "Home", href: "/", external: false },
     { label: "Projects", href: "/projects", external: false },
+    { label: "Achievements", href: "/achievements", external: false },
+  ];
+
+  const mobileMenuItems = [
+    ...pages,
     { label: "Portfolio", href: "https://kiarashbashokian.com/", external: true },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/kiarashbashokian/", external: true },
     { label: "GitHub", href: "https://github.com/Ghosts6", external: true },
@@ -95,7 +119,11 @@ const Header: React.FC = () => {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-y-0 right-0 z-50 w-64 max-w-[85vw] bg-primary dark:bg-dark-primary shadow-lg md:hidden transition-[transform,visibility] duration-300 ease-in-out ${
+        ref={menuRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation"
+        className={`fixed inset-y-0 right-0 z-50 w-64 max-w-[85vw] bg-primary dark:bg-dark-primary shadow-lg md:hidden transition-transform duration-300 ease-in-out ${
           isMenuOpen ? "visible translate-x-0 pointer-events-auto" : "invisible translate-x-full pointer-events-none"
         }`}
         style={{ height: "100dvh" }}
@@ -153,7 +181,8 @@ const Header: React.FC = () => {
                   {content}
                 </a>
               ) : (
-                <Link key={item.label} to={item.href} onClick={toggleMenu}>
+                <Link key={item.label} to={item.href} onClick={toggleMenu}
+                  aria-current={location.pathname === item.href ? "page" : undefined}>
                   {content}
                 </Link>
               );
@@ -182,17 +211,17 @@ const Header: React.FC = () => {
               Ghosts6
             </Link>
             <span className="hidden md:block text-gray-500" aria-hidden="true">|</span>
-            <nav className="hidden md:flex items-center space-x-6" aria-label="Primary">
-              <Link to="/" className={navLinkClass("/")}>
-                Home
-              </Link>
-              <Link to="/projects" className={navLinkClass("/projects")}>
-                Projects
-              </Link>
+            <nav className="hidden md:flex items-center space-x-3 lg:space-x-6" aria-label="Primary">
+              {pages.map(({ label, href }) => (
+                <Link key={href} to={href} className={navLinkClass(href)}
+                  aria-current={location.pathname === href ? "page" : undefined}>
+                  {label}
+                </Link>
+              ))}
             </nav>
           </div>
 
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-3 lg:space-x-6">
             <a
               href="https://kiarashbashokian.com/"
               target="_blank"
@@ -228,6 +257,7 @@ const Header: React.FC = () => {
               type="button"
               onClick={toggleMenu}
               aria-expanded={isMenuOpen}
+              ref={triggerRef}
               aria-controls="mobile-menu"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-text dark:text-dark-text focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"

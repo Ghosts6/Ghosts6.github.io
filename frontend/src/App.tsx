@@ -1,16 +1,11 @@
-import React, { Suspense, lazy, useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { lazy, useEffect } from 'react';
+import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import ContentBoundary from './components/common/ContentBoundary';
 import Layout from './components/common/Layout';
 import Home from './pages/Home';
 
+const Achievements = lazy(() => import('./pages/Achievements'));
 const Projects = lazy(() => import('./pages/Projects'));
-
-const RouteFallback: React.FC = () => (
-  <div className="py-24 flex justify-center" role="status" aria-live="polite">
-    <div className="loader-inner" aria-hidden="true" />
-    <span className="sr-only">Loading page…</span>
-  </div>
-);
 
 function App() {
   const location = useLocation();
@@ -21,17 +16,20 @@ function App() {
 
   return (
     <Layout>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route
-          path="/projects"
-          element={
-            <Suspense fallback={<RouteFallback />}>
-              <Projects />
-            </Suspense>
-          }
-        />
-      </Routes>
+      <ContentBoundary key={location.pathname} label={location.pathname === '/projects' ? 'projects' : 'this page'}>
+        <Routes>
+          <Route path="/achievements" element={<Achievements />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="*" element={
+            <div className="mx-auto max-w-lg rounded-xl bg-secondary dark:bg-dark-secondary p-8 text-center">
+              <h1 className="text-3xl font-bold">Page not found</h1>
+              <p className="mt-3">This link may be outdated.</p>
+              <Link to="/" className="inline-flex min-h-[44px] items-center font-semibold underline">Back to home</Link>
+            </div>
+          } />
+        </Routes>
+      </ContentBoundary>
     </Layout>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { triviaQuestions, TriviaQuestion } from '../../data/triviaData';
 
 const QUESTIONS_PER_GAME = 5;
@@ -94,7 +94,7 @@ const ScoreRing: React.FC<{ score: number; total: number; win: boolean }> = ({ s
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-4xl font-bold tabular-nums">{shown}</span>
-        <span className="text-sm text-text/60 dark:text-dark-text/60">of {total}</span>
+        <span className="text-sm text-text/80 dark:text-dark-text/80">of {total}</span>
       </div>
     </div>
   );
@@ -112,6 +112,17 @@ const TriviaQuiz: React.FC<TriviaQuizProps> = ({ onGameEnd, onRestart }) => {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
 
+  const questionRef = useRef<HTMLParagraphElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (!started.current) return;
+    const target = showResult ? resultRef : selectedAnswer !== null ? nextRef : questionRef;
+    target.current?.focus();
+  }, [currentIndex, selectedAnswer, showResult]);
+
   const score = answers.filter(Boolean).length;
   const isAnswered = selectedAnswer !== null;
 
@@ -127,6 +138,7 @@ const TriviaQuiz: React.FC<TriviaQuizProps> = ({ onGameEnd, onRestart }) => {
 
   const handleAnswerSelect = (answer: string) => {
     if (isAnswered) return;
+    started.current = true;
     setSelectedAnswer(answer);
     setAnswers((prev) => [...prev, answer === questions[currentIndex].correctAnswer]);
   };
@@ -162,7 +174,7 @@ const TriviaQuiz: React.FC<TriviaQuizProps> = ({ onGameEnd, onRestart }) => {
     const tier = getResultTier(score, questions.length);
     const win = tier.stars === 3;
     return (
-      <div className="flex flex-col items-center justify-center gap-4 py-2" aria-live="polite">
+      <div ref={resultRef} tabIndex={-1} className="scroll-mt-24 flex flex-col items-center justify-center gap-4 py-2" aria-live="polite">
         <div className="text-5xl animate-quiz-pop" style={{ animationDelay: '100ms' }} aria-hidden="true">
           {tier.emoji}
         </div>
@@ -196,7 +208,7 @@ const TriviaQuiz: React.FC<TriviaQuizProps> = ({ onGameEnd, onRestart }) => {
               key={i}
               title={`Question ${i + 1}: ${correct ? 'correct' : 'wrong'}`}
               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white ${
-                correct ? 'bg-green-500' : 'bg-red-500'
+                correct ? 'bg-green-700' : 'bg-red-700'
               }`}
             >
               {correct ? '✓' : '✗'}
@@ -239,16 +251,16 @@ const TriviaQuiz: React.FC<TriviaQuizProps> = ({ onGameEnd, onRestart }) => {
           <div className="h-full rounded-full bg-accent dark:bg-dark-accent transition-[width] duration-500" style={{ width: `${progress}%` }} />
         </div>
 
-        <p className="text-base sm:text-lg mb-4">{current.question}</p>
+        <p ref={questionRef} tabIndex={-1} className="scroll-mt-24 text-base sm:text-lg mb-4">{current.question}</p>
         <div className="grid grid-cols-1 gap-3">
           {current.options.map((option) => {
             const isSelected = selectedAnswer === option;
             const isCorrect = current.correctAnswer === option;
             const stateClass = isAnswered
               ? isCorrect
-                ? 'bg-green-500 text-white animate-quiz-pop-sm'
+                ? 'bg-green-700 text-white animate-quiz-pop-sm'
                 : isSelected
-                ? 'bg-red-500 text-white animate-quiz-shake'
+                ? 'bg-red-700 text-white animate-quiz-shake'
                 : 'bg-gray-300 text-text/60 dark:bg-gray-700 dark:text-dark-text/50'
               : 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600';
 
@@ -277,6 +289,7 @@ const TriviaQuiz: React.FC<TriviaQuizProps> = ({ onGameEnd, onRestart }) => {
               </p>
               <button
                 type="button"
+                ref={nextRef}
                 onClick={handleNextQuestion}
                 className="bg-accent hover:bg-accent-hover text-white font-bold py-2 px-6 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent"
               >

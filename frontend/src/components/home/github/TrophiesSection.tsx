@@ -89,7 +89,7 @@ const TrophyCard: React.FC<{ def: TrophyDef; stats: GitHubStats }> = ({ def, sta
       >
         <div className="h-full rounded-full bg-accent dark:bg-dark-accent" style={{ width: `${progress}%` }} />
       </div>
-      <p className="mt-1 text-xs text-text/60 dark:text-dark-text/60">
+      <p className="mt-1 text-xs text-text/80 dark:text-dark-text/80">
         {next ? `${compact(next - value)} to ${TIERS[tier + 1].name}` : 'Max tier'}
       </p>
     </li>

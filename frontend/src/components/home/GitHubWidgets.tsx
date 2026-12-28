@@ -1,31 +1,10 @@
 import React from 'react';
+import { LoadingPanel } from '../common/ContentBoundary';
 import useGitHubStats from '../../hooks/useGitHubStats';
 import GitHubStatsSection from './github/GitHubStatsSection';
 import TrophiesSection from './github/TrophiesSection';
 import TopContributedSection from './github/TopContributedSection';
-import DevQuoteSection from './github/DevQuoteSection';
-import MemeGenerator from './MemeGenerator';
 import { sectionCard } from './github/format';
-
-const Skeleton: React.FC<{ height: string }> = ({ height }) => (
-  <div className={`${sectionCard} animate-pulse`} role="status" aria-label="Loading GitHub stats">
-    <div className="mx-auto mb-6 h-8 w-48 rounded bg-gray-300 dark:bg-gray-600" />
-    <div className={`${height} rounded-lg bg-gray-200 dark:bg-gray-700`} />
-  </div>
-);
-
-const Unavailable: React.FC = () => (
-  <div className={`${sectionCard} text-center`}>
-    <h2 className="font-display text-2xl font-bold text-accent dark:text-dark-accent">GitHub Stats</h2>
-    <p className="mt-2 text-text/70 dark:text-dark-text/70">
-      Stats couldn't be loaded right now.{' '}
-      <a href="https://github.com/Ghosts6" target="_blank" rel="noopener noreferrer" className="text-accent underline dark:text-dark-accent">
-        See my GitHub profile
-      </a>
-      .
-    </p>
-  </div>
-);
 
 /**
  * GitHub stats, trophies and top repos are rendered from
@@ -33,29 +12,32 @@ const Unavailable: React.FC = () => (
  * scripts/fetch-github-stats.mjs. No third-party widget services.
  */
 const GitHubWidgets: React.FC = () => {
-  const { status, data } = useGitHubStats();
+  const { status, data, retry } = useGitHubStats();
+
+  if (status === 'loading') return <LoadingPanel label="GitHub activity" />;
 
   return (
     <div className="max-w-5xl mx-auto px-4 space-y-16">
-      {status === 'loading' && (
-        <>
-          <Skeleton height="h-80" />
-          <Skeleton height="h-64" />
-        </>
+      {status === 'error' && (
+        <div className={`${sectionCard} text-center`}>
+          <h2 className="font-display text-2xl font-bold">GitHub activity</h2>
+          <p role="alert" className="mt-2">The stats and repositories couldn’t load.</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+            <button type="button" onClick={retry} className="min-h-[44px] rounded-full bg-accent px-5 font-semibold text-white hover:bg-accent-hover">
+              Try again
+            </button>
+            <a href="https://github.com/Ghosts6" target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center font-semibold underline">View GitHub profile</a>
+          </div>
+        </div>
       )}
-      {status === 'error' && <Unavailable />}
       {status === 'ready' && data && (
         <>
+          <TopContributedSection stats={data} />
           <GitHubStatsSection stats={data} />
           <TrophiesSection stats={data} />
         </>
       )}
-
-      <DevQuoteSection />
-
-      {status === 'ready' && data && <TopContributedSection stats={data} />}
-
-      <MemeGenerator />
     </div>
   );
 };

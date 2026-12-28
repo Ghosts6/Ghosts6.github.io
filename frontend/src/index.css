@@ -188,3 +188,88 @@
     transform: none !important;
   }
 }
+
+@media (max-width: 379px) {
+  .project-filter-icon { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-name span {
+    display: inline-block;
+    animation: name-arrive 650ms cubic-bezier(.2,.85,.25,1) var(--word-delay, 0ms) backwards;
+  }
+
+  .intro-name span:nth-child(2) { --word-delay: 85ms; }
+  .intro-name span:nth-child(3) { --word-delay: 170ms; }
+
+  @supports (background-clip: text) {
+    @media (forced-colors: none) {
+      .intro-name span {
+        --highlight: #0284c7;
+        background-image: linear-gradient(110deg, currentColor 36%, var(--highlight) 50%, currentColor 64%);
+        background-size: 320% 100%;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: name-arrive 650ms cubic-bezier(.2,.85,.25,1) var(--word-delay, 0ms) backwards,
+          name-glint 750ms ease-in-out calc(220ms + var(--word-delay, 0ms)) backwards;
+      }
+      .dark .intro-name span { --highlight: #f0faff; }
+    }
+  }
+
+  .intro-role {
+    animation: intro-rise 580ms cubic-bezier(.2,.8,.25,1) 240ms backwards;
+  }
+}
+
+@keyframes name-arrive {
+  from { opacity: .2; transform: translateY(.38em) rotate(1.5deg); }
+  70% { opacity: 1; transform: translateY(-.035em) rotate(0deg); }
+  to { transform: none; }
+}
+
+@keyframes name-glint {
+  from { background-position: 100% 50%; }
+  to { background-position: 0 50%; }
+}
+
+@keyframes intro-rise {
+  from { opacity: .15; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.blueprint-grid {
+  background-image: linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(black, transparent);
+  opacity: .12;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .achievement-card {
+    animation: intro-rise 460ms ease-out backwards;
+  }
+
+  .search-ghost {
+    transform-origin: 50% 70%;
+    animation: ghost-peek 800ms ease-out;
+  }
+
+  .search-lens {
+    transform-origin: 65% 65%;
+    animation: lens-scan 1050ms ease-in-out;
+  }
+}
+
+@keyframes ghost-peek {
+  0% { transform: translateY(9px) scale(.9); }
+  50% { transform: translateY(-5px) rotate(-5deg); }
+  100% { transform: none; }
+}
+
+@keyframes lens-scan {
+  0%, 100% { transform: none; }
+  35% { transform: translate(-16px, -4px) rotate(-12deg); }
+  70% { transform: translate(4px, 2px) rotate(5deg); }
+}

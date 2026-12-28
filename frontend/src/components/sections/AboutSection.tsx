@@ -38,9 +38,9 @@ const highlights = [
 const AboutSection: React.FC = () => {
   return (
     <div className="p-6 sm:p-8">
-      <h3 className="font-display text-2xl font-bold mb-4 text-accent dark:text-dark-accent border-b border-accent dark:border-dark-accent pb-2">
+      <h2 className="font-display text-2xl font-bold mb-4 text-accent dark:text-dark-accent border-b border-accent dark:border-dark-accent pb-2">
         About Me
-      </h3>
+      </h2>
 
       <div className="max-w-3xl space-y-5 text-lg leading-relaxed">
         <p>
@@ -73,7 +73,7 @@ const AboutSection: React.FC = () => {
         ))}
       </ul>
 
-      <h4 className="font-display mt-8 mb-3 text-lg font-semibold">Recent work</h4>
+      <h3 className="font-display mt-8 mb-3 text-lg font-semibold">Recent work</h3>
       <ul className="grid gap-3 sm:grid-cols-2">
         {highlights.map((item) => (
           <li key={item.name}>
@@ -87,7 +87,7 @@ const AboutSection: React.FC = () => {
                 <span className="font-semibold text-accent group-hover:underline dark:text-dark-accent">
                   {item.name}
                 </span>
-                <span className="text-xs text-text/60 dark:text-dark-text/60">{item.stack}</span>
+                <span className="text-xs text-text/80 dark:text-dark-text/80">{item.stack}</span>
               </span>
               <span className="mt-1 block text-sm leading-relaxed">{item.blurb}</span>
             </a>

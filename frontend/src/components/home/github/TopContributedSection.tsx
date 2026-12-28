@@ -87,7 +87,7 @@ const GroupHeading: React.FC<{ icon: string; title: string; hint: string }> = ({
       <span aria-hidden="true">{icon} </span>
       {title}
     </h3>
-    <span className="text-sm text-text/60 dark:text-dark-text/60">{hint}</span>
+    <span className="text-sm text-text/80 dark:text-dark-text/80">{hint}</span>
   </div>
 );
 
