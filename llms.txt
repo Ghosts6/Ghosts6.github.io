@@ -25,7 +25,10 @@ Backend developer specializing in scalable and secure web solutions, with backgr
 
 ## Education
 
-- Bachelor of Computer Science (Software), York University, Toronto, Ontario, Canada
+- Currently pursuing a Bachelor of Computer Science (Software) at York University in Toronto, Ontario, Canada.
+- Programming: Java, C, Python, JavaScript, Bash and assembly language.
+- Computer science: data structures, software design and operating systems.
+- Databases: SQL, Microsoft SQL Server and MySQL.
 
 ## Experience (high level)
 
