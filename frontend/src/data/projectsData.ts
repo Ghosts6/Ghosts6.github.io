@@ -65,17 +65,17 @@ export const projectsData = [
     link: 'https://github.com/Ghosts6/ai-platform',
   },
   {
-    title: 'World Cup',
-    description: `This project is a simple web application for managing World Cup tournaments. It allows users to create and manage tournaments, teams, and matches, and to generate tournament summaries.`,
-    media: 'static/video/worldCup.webm',
-    poster: 'static/img/world_cup.png',
-    link: 'https://github.com/Ghosts6/World-Cup-Manager',
-  },
-  {
     title: 'Client Count',
     description: `A system designed to count and manage clients. This tool is useful for businesses needing to track customer flow or user engagement. It provides real-time data and analytics to help understand client traffic patterns.`,
     media: 'static/img/client_count.jpg',
     link: 'https://github.com/Ghosts6/client_count',
+  },
+  {
+    title: 'LibraryManagementSystem',
+    description: `This repository is dedicated to hosting programs written in languages such as C, C++, Bash, JavaScript, and Python, written for library management systems. The projects within explore different data modeling techniques, providing discussions on various methods employed for efficient data storage and retrieval.`,
+    media: 'static/video/Library_management_system.webm',
+    poster: 'static/img/library_management.png',
+    link: 'https://github.com/Ghosts6/Library_management_system',
   },
   {
     title: 'To-Do List',
@@ -85,17 +85,17 @@ export const projectsData = [
     link: 'https://github.com/Ghosts6/To-Do-List',
   },
   {
+    title: 'World Cup',
+    description: `This project is a simple web application for managing World Cup tournaments. It allows users to create and manage tournaments, teams, and matches, and to generate tournament summaries.`,
+    media: 'static/video/worldCup.webm',
+    poster: 'static/img/world_cup.png',
+    link: 'https://github.com/Ghosts6/World-Cup-Manager',
+  },
+  {
     title: 'GhLight',
     description: `I developed this website from the ground up, handling every aspect including backend, frontend, database management, and SEO. Utilizing Django for the backend and Django Rest Framework (DRF) for the API, I ensured robust functionality and performance. For testing, I implemented pytest and the pytest-django plugin. The database is managed with Django's ORM and SQLite. On the frontend, I employed HTML, JavaScript, CSS, and Bootstrap to create a modern and responsive interface. This website serves as an online store named "GhLight" showcasing and selling intelligent lighting products like moving head lights and other advanced lighting solutions. It includes various pages such as Home, Product Listings, Product Overview, Account Management, Checkout, About Us, FAQ, Contact Us, and Ticket Management. Users can explore products, view categories, watch introduction videos, and access services for inquiries, privacy policies, and terms of service.`,
     media: 'static/img/ghlight.png',
     link: '#',
-  },
-  {
-    title: 'LibraryManagementSystem',
-    description: `This repository is dedicated to hosting programs written in languages such as C, C++, Bash, JavaScript, and Python, written for library management systems. The projects within explore different data modeling techniques, providing discussions on various methods employed for efficient data storage and retrieval.`,
-    media: 'static/video/Library_management_system.webm',
-    poster: 'static/img/library_management.png',
-    link: 'https://github.com/Ghosts6/Library_management_system',
   },
   {
     title: 'DjangoGameHub',
