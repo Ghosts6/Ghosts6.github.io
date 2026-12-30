@@ -15,6 +15,7 @@ interface ProjectCardProps {
   media: string;
   poster?: string;
   link: string;
+  liveLink?: string;
   chromeLink?: string;
   firefoxLink?: string;
   tech?: string[];
@@ -26,6 +27,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   media,
   poster,
   link,
+  liveLink,
   chromeLink,
   firefoxLink,
   tech,
@@ -175,10 +177,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               rel={isExternal ? 'noopener noreferrer' : undefined}
               className="inline-flex min-h-[44px] items-center rounded font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-dark-accent"
             >
-              {chromeLink || firefoxLink ? 'Open extension' : 'View project'}
+              {chromeLink || firefoxLink ? 'Open extension' : liveLink ? 'GitHub' : 'View project'}
               <span className="sr-only"> {title}</span>
               <span aria-hidden="true" className="ml-2">↗</span>
             </a>
+            {liveLink && (
+              <a href={liveLink} target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center rounded-lg bg-accent/10 px-3 text-sm font-semibold text-accent hover:underline dark:bg-dark-primary dark:text-dark-accent">
+                Live site<span className="sr-only"> for {title}</span>
+                <span aria-hidden="true" className="ml-2">↗</span>
+              </a>
+            )}
             {title === 'SocketCast' && <PacketDemo onOpen={() => videoRef.current?.pause()} />}
           </div>
         )}

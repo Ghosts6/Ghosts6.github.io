@@ -55,6 +55,17 @@ export const projectsData = [
   },
   {
     category: 'Web',
+    tech: ['FastAPI', 'Python', 'PostgreSQL'],
+    title: 'Landed',
+    description: 'I built the backend for a six-language app that helps newcomers to Canada budget and track their credit progress.',
+    // README demo at docs/media/landed-demo.mp4, poster at 6s and 30–49.2s at 1.6×.
+    media: 'static/previews/Landed.webm',
+    poster: 'static/previews/Landed.webp',
+    link: 'https://github.com/Parsa-Meshkini/Landed/',
+    liveLink: 'https://landed.parsameshkini.com/',
+  },
+  {
+    category: 'Web',
     tech: ['Django', 'FastAPI', 'Python'],
     title: 'Blogging System',
     description: `A Django and FastAPI-based platform for creating and managing articles with secure user authentication, a powerful API, and advanced filtering options.`,
