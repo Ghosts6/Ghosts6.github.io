@@ -26,12 +26,14 @@ export const projectsData = [
   },
   {
     category: 'Extensions',
-    tech: ['JSON', 'XML', 'Markdown'],
+    tech: ['TypeScript', 'React', 'Vite', 'WebExtensions'],
     title: 'Web Content Scraper',
-    description: `A browser extension that extracts structured content from any webpage and exports it in multiple formats including JSON, XML, Markdown, and plain text.`,
+    description: 'Extract data from multiple pages at once. Pick elements visually or use custom CSS selectors.',
     media: 'static/video/WebScraper.webm',
     poster: 'static/img/WebScraper.png',
     link: 'https://github.com/Ghosts6/Web-Content-Scraper-Extension',
+    chromeLink: 'https://chromewebstore.google.com/detail/web-content-scraper/ofmcajidflodelalcgmilmpbhbkglfjn',
+    firefoxLink: 'https://addons.mozilla.org/en-CA/firefox/addon/web-content-scraper/',
   },
   {
     category: 'Extensions',
@@ -40,7 +42,6 @@ export const projectsData = [
     description: 'A browser extension that improves youtube.com with distraction controls (Shorts, feed filters, Focus Mode), playback helpers (speed memory, theater, loop A-B), Lazy Mode for Shorts, screenshots, stats overlay, per-video notes, and optional Return Dislikes.',
     media: 'static/video/TubeForge.webm',
     poster: 'static/img/TubeForge.jpg',
-    link: 'https://chromewebstore.google.com/detail/fnjcmfmhfakopibpafnalgbmafcjggnj?utm_source=item-share-cb',
     chromeLink: 'https://chromewebstore.google.com/detail/fnjcmfmhfakopibpafnalgbmafcjggnj?utm_source=item-share-cb',
     firefoxLink: 'https://addons.mozilla.org/en-CA/firefox/addon/tubeforge/'
   },

@@ -14,7 +14,7 @@ interface ProjectCardProps {
   description: string;
   media: string;
   poster?: string;
-  link: string;
+  link?: string;
   liveLink?: string;
   chromeLink?: string;
   firefoxLink?: string;
@@ -78,18 +78,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     return () => observer.disconnect();
   }, [ready, failed]);
 
-  const getActiveLink = () => {
-    if (!chromeLink && !firefoxLink) return link;
-
-    const userAgent = navigator.userAgent.toLowerCase();
-    if (userAgent.includes('firefox')) {
-      return firefoxLink || link;
-    }
-    return chromeLink || link;
-  };
-
-  const activeLink = getActiveLink();
-  const isExternal = activeLink.startsWith('http') || activeLink.startsWith('mailto:');
+  const stores = [
+    { browser: 'Chrome', icon: 'fa-chrome', href: chromeLink },
+    { browser: 'Firefox', icon: 'fa-firefox-browser', href: firefoxLink },
+  ];
+  const isExternal = link?.startsWith('http') || link?.startsWith('mailto:');
 
   return (
     <article
@@ -169,28 +162,40 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             </li>
           ))}
         </ul>
-        {activeLink !== '#' && (
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-1 pt-3">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+          {link && link !== '#' && (
             <a
-              href={activeLink}
+              href={link}
               target={isExternal ? '_blank' : undefined}
               rel={isExternal ? 'noopener noreferrer' : undefined}
               className="inline-flex min-h-[44px] items-center rounded font-semibold text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-dark-accent"
             >
-              {chromeLink || firefoxLink ? 'Open extension' : liveLink ? 'GitHub' : 'View project'}
+              {chromeLink || firefoxLink || liveLink ? 'GitHub' : 'View project'}
               <span className="sr-only"> {title}</span>
               <span aria-hidden="true" className="ml-2">↗</span>
             </a>
-            {liveLink && (
-              <a href={liveLink} target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-lg bg-accent/10 px-3 text-sm font-semibold text-accent hover:underline dark:bg-dark-primary dark:text-dark-accent">
-                Live site<span className="sr-only"> for {title}</span>
-                <span aria-hidden="true" className="ml-2">↗</span>
-              </a>
-            )}
-            {title === 'SocketCast' && <PacketDemo onOpen={() => videoRef.current?.pause()} />}
-          </div>
-        )}
+          )}
+          {(chromeLink || firefoxLink) && (
+            <div className="flex grow gap-2">
+              {stores.map(({ browser, icon, href }) => href && (
+                <a key={browser} href={href} target="_blank" rel="noopener noreferrer"
+                  aria-label={`Install ${title} for ${browser}`}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent/10 px-2 text-sm font-semibold text-accent hover:underline focus-visible:outline-offset-2 dark:bg-dark-primary dark:text-dark-accent">
+                  <i aria-hidden="true" className={`fab ${icon} text-base`} />
+                  {browser}
+                </a>
+              ))}
+            </div>
+          )}
+          {liveLink && (
+            <a href={liveLink} target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center rounded-lg bg-accent/10 px-3 text-sm font-semibold text-accent hover:underline dark:bg-dark-primary dark:text-dark-accent">
+              Live site<span className="sr-only"> for {title}</span>
+              <span aria-hidden="true" className="ml-2">↗</span>
+            </a>
+          )}
+          {title === 'SocketCast' && <PacketDemo onOpen={() => videoRef.current?.pause()} />}
+        </div>
       </div>
     </article>
   );
