@@ -61,6 +61,7 @@ Python, JavaScript, TypeScript, PHP, Java, C/C++, Django, Django REST, FastAPI, 
 
 ## Selected projects (GitHub)
 
+- Landed (backend, with Parsa Meshkini on frontend): https://github.com/Parsa-Meshkini/Landed/ (live: https://landed.parsameshkini.com/)
 - WeatherNews: https://github.com/Ghosts6/weather_news
 - AI Agent / platform: https://github.com/Ghosts6/ai-platform
 - Web Content Scraper Extension: https://github.com/Ghosts6/Web-Content-Scraper-Extension

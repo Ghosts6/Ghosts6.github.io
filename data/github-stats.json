@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:15:33.629Z",
+  "generatedAt": "2026-12-30T16:06:42.966Z",
   "user": {
     "login": "Ghosts6",
     "name": "Kiarash Bashokian",
@@ -11,13 +11,13 @@
     "stars": 25,
     "forks": 4,
     "publicRepos": 28,
-    "commits": 1880,
-    "pullRequests": 54,
-    "issues": 17,
-    "reviews": 25,
-    "contributions": 2009,
+    "commits": 1883,
+    "pullRequests": 55,
+    "issues": 18,
+    "reviews": 27,
+    "contributions": 2016,
     "contributedTo": 9,
-    "lastYearContributions": 620,
+    "lastYearContributions": 627,
     "languageCount": 17
   },
   "streak": {
@@ -115,7 +115,7 @@
       "stars": 0,
       "language": "TypeScript",
       "languageColor": "#3178c6",
-      "contributions": 85
+      "contributions": 87
     },
     {
       "nameWithOwner": "YorkUITInnovation/CriaEmbed",
@@ -532,11 +532,11 @@
       1,
       1,
       1,
-      5,
+      3,
       1,
       18,
       2,
-      1
+      10
     ]
   }
 }
