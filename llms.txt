@@ -69,7 +69,7 @@ Python, JavaScript, TypeScript, PHP, Java, C/C++, Django, Django REST, FastAPI, 
 - System Metrics: https://github.com/Ghosts6/system-metrics
 - World Cup Manager: https://github.com/Ghosts6/World-Cup-Manager
 - To-Do List: https://github.com/Ghosts6/To-Do-List
-- DjangoGameHub: https://github.com/Ghosts6/DjangoGameHub
+- DjangoGameHub: https://github.com/Ghosts6/DjangoGameHub (live: https://games.kiarashbashokian.com/)
 - Library management: https://github.com/Ghosts6/Library_management_system
 - Algorithms: https://github.com/Ghosts6/Algorithms
 - LeetCode exercises: https://github.com/Ghosts6/LeetCode_exercise
