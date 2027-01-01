@@ -16,6 +16,7 @@ interface ProjectCardProps {
   poster?: string;
   link?: string;
   liveLink?: string;
+  fullDemo?: boolean;
   chromeLink?: string;
   firefoxLink?: string;
   tech?: string[];
@@ -28,6 +29,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   poster,
   link,
   liveLink,
+  fullDemo,
   chromeLink,
   firefoxLink,
   tech,
@@ -97,7 +99,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         if (event.pointerType === 'mouse') videoRef.current?.pause();
       }}
     >
-      <div ref={previewRef} className="relative h-48 bg-primary dark:bg-dark-primary">
+      <div ref={previewRef} className={`relative bg-primary dark:bg-dark-primary ${fullDemo ? 'aspect-[8/5]' : 'h-48'}`}>
         {!imageFailed ? (
           <img src={image} alt="" loading="lazy" onError={() => setImageFailed(true)}
             className="absolute inset-0 h-full w-full object-cover" />

@@ -146,12 +146,14 @@ export const projectsData = [
   },
   {
     category: 'Web',
-    tech: ['Django', 'PostgreSQL'],
+    tech: ['Django', 'JavaScript', 'Canvas', 'PostgreSQL'],
     title: 'DjangoGameHub',
-    description: `A web platform hosting classic games like Snake, Flappy Bird, Tic-Tac-Toe, and Chrome's Dinosaur Game. Powered by Django and PostgreSQL for seamless performance, with HTML, CSS, and JavaScript for a captivating frontend. Track your scores, compete on the leaderboard, and aim for the top spot. Join the gaming community, challenge yourself, and let the games begin!`,
+    description: 'Play six arcade games, take on daily challenges, earn XP and climb the leaderboards.',
     media: 'static/video/Django_game_hub.webm',
     poster: 'static/img/django_game_hub.png',
     link: 'https://github.com/Ghosts6/DjangoGameHub',
+    liveLink: 'https://games.kiarashbashokian.com/',
+    fullDemo: true,
   },
   {
     category: 'Tools',
