@@ -1,14 +1,15 @@
 {
-    "name": "",
-    "short_name": "",
+    "name": "Kiarash Bashokian | Backend Developer in Toronto",
+    "short_name": "Ghosts6",
+    "start_url": "./",
     "icons": [
         {
-            "src": "/android-chrome-192x192.png",
+            "src": "fav/android-chrome-192x192.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/android-chrome-512x512.png",
+            "src": "fav/android-chrome-512x512.png",
             "sizes": "512x512",
             "type": "image/png"
         }
